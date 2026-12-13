@@ -1,0 +1,33 @@
+# Zoom L6 MIDI contract
+
+The L6 exposes three virtual USB MIDI ports. This app uses port 2, named
+**L6 Mixer Control Port** on macOS and `MIDIIN2/MIDIOUT2 (ZOOM L6)` on Windows.
+Android commonly reports the same port by index rather than its friendly name.
+
+## Factory CC map
+
+| Control | Channels | CC numbers |
+| --- | --- | --- |
+| EQ high level | 1–6 | 1–6 |
+| EQ mid frequency | 1–6 | 11–16 |
+| EQ mid level | 1–6 | 21–26 |
+| EQ low level | 1–6 | 33–38 |
+| AUX 1 send | 1–6 | 43–48 |
+| AUX 2 send | 1–6 | 53–58 |
+| EFX send | 1–6 | 63–68 |
+| Pan | 1–6 | 73–78 |
+| Level | 1–6 | 83–88 |
+| Mute | 1–3 | 93–95 |
+| Mute | 4–6 | 102–104 |
+| MONO ×2 | 3–4 | 109–110 |
+| USB input | 5–6 | 113–114 |
+| EFX type | global | 117 |
+| Compressor | global | 119 |
+
+Program Change 0, 1 and 2 recall hardware scenes A, B and C. The controller
+uses ordinary 7-bit MIDI CC. SysEx and pitch bend are not part of the Mixer
+Control port contract.
+
+Mappings can be changed with the official Zoom L6 Editor. The initial app
+assumes factory mappings and intentionally does not use the dedicated Editor
+port or its proprietary state protocol.
