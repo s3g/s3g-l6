@@ -34,6 +34,7 @@ final class L6StateStore {
             root.put("selectedEqChannel", settings.selectedEqChannel);
             root.put("motionTarget", settings.motionTarget);
             root.put("selectedLfo", settings.selectedLfo);
+            root.put("motionModes", integers(engine.copyMotionModes()));
             root.put("base", integers(engine.copyBase()));
             root.put("auxLinked", engine.auxLinked());
 
@@ -67,6 +68,7 @@ final class L6StateStore {
                 object.put("enabled", lfo.enabled);
                 object.put("shape", lfo.shape);
                 object.put("mode", lfo.mode);
+                object.put("range", lfo.range);
                 object.put("depth", lfo.depth);
                 object.put("rateHz", lfo.rateHz);
                 lfos.put(object);
@@ -142,6 +144,7 @@ final class L6StateStore {
                     if (!L6Parameters.isContinuous(target)) target = L6Parameters.channel(L6Parameters.PAN, slot % 6);
                     engine.configureLfo(slot, target, lfo.optBoolean("enabled", false),
                             lfo.optInt("shape", 0), lfo.optInt("mode", 0),
+                            lfo.optInt("range", L6Engine.LFO_RANGE_OFFSET),
                             lfo.optInt("depth", 24), lfo.optDouble("rateHz", 0.25), now);
                 }
             }
@@ -161,6 +164,10 @@ final class L6StateStore {
                             object.optBoolean("playing", false)), now);
                 }
             }
+
+            int[] motionModes = readIntegers(root.optJSONArray("motionModes"),
+                    L6Parameters.COUNT);
+            if (motionModes != null) engine.restoreMotionModes(motionModes, now);
 
             int[] base = readIntegers(root.optJSONArray("base"), L6Parameters.COUNT);
             if (base != null) engine.restoreBase(base);

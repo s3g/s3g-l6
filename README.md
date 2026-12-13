@@ -9,18 +9,39 @@ control path.
 
 ## Initial feature set
 
-- Six bidirectional channel strips with touch takeover and incoming-CC feedback
-- Level, pan, mute, four-band EQ controls, AUX 1/2 and internal EFX sends
-- Linked AUX 1/2 control for treating the two mono buses as a paired workflow
+- Six bidirectional Mackie-style channel strips with touch takeover and
+  incoming-CC feedback
+- Large level, automation, pan, mute and virtual-solo controls on the first
+  mixer page
+- Four-band EQ, stereo-pair AUX and internal EFX sends on a second channel page
+- Ganged stereo-pair sends: CH 1/3/5 feed AUX 1 while CH 2/4/6 feed AUX 2
 - Assignable channel crossfader
-- Per-target touch automation recording and loop playback
+- Level touch automation arm, playback and clear controls directly beside all
+  six animated faders, plus per-target automation on the Motion page
+- Independent Android multi-touch tracking for moving and recording multiple
+  faders at the same time
+- Multi-select virtual solo using the six L6 mute controls; clearing the last
+  solo restores the underlying mute state
 - Eight assignable LFO slots with sine, triangle, square and saw shapes
+- Banked Motion controls for Level, Pan, four EQ controls, stereo AUX and EFX.
+  Channel banks show six faders; stereo AUX shows the three linked channel pairs
+- Direct ARM, PLAY and CLEAR controls on every Motion fader for uncomplicated
+  multi-channel gesture recording
+- A saved TOUCH/LFO mode switch for every bank item; switching modes preserves
+  recorded automation while making automation and LFO playback mutually exclusive
+- A separate eight-slot LFO setup page with offset modulation or direct
+  full-range 0–127 waveform output
 - Eight tablet scenes with adjustable interpolation time
 - Direct recall of the L6 hardware scenes A, B and C
 - Explicit state push; connecting never overwrites the mixer automatically
 
-The AUX link gangs or balances two mono AUX buses. It does not modify the L6
-audio topology or turn those buses into a true stereo internal bus.
+Each stereo-pair send gangs two MIDI parameters: the left channel to AUX 1 and
+the right channel to AUX 2. Moving either displayed send control updates both
+and clears the crossed routes. The L6 still has two mono AUX buses; the app does
+not change its internal audio topology.
+
+Buttons provide an immediate high-contrast pressed state and request Android's
+virtual-key haptic feedback. Active mutes are red and active solos are yellow.
 
 ## Hardware connection
 

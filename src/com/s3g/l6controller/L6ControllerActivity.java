@@ -63,6 +63,7 @@ public final class L6ControllerActivity extends Activity
     protected void onStop() {
         running = false;
         mainHandler.removeCallbacks(frame);
+        engine.clearSolo(System.nanoTime());
         stateStore.save(engine, settings);
         midi.stop();
         super.onStop();

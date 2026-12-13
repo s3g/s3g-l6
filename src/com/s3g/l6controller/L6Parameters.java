@@ -26,6 +26,12 @@ final class L6Parameters {
     static final int EFX_TYPE = MONO_CH_3 + 4;
     static final int COMPRESSOR = MONO_CH_3 + 5;
     static final int COUNT = MONO_CH_3 + 6;
+    static final int MOTION_STEREO_AUX_GROUP = -2;
+
+    static final int[] MOTION_BANK_GROUPS = {
+            LEVEL, PAN, EQ_HIGH, EQ_MID, EQ_LOW, EQ_MID_FREQUENCY,
+            MOTION_STEREO_AUX_GROUP, EFX_SEND
+    };
 
     static final int[] FACTORY_CC = new int[COUNT];
     static final int[] DEFAULT_VALUE = new int[COUNT];
@@ -100,6 +106,39 @@ final class L6Parameters {
     static boolean isContinuous(int parameter) {
         return parameter >= 0 && parameter < COUNT
                 && !isToggle(parameter) && parameter != EFX_TYPE;
+    }
+
+    static int motionBankForParameter(int parameter) {
+        int group = groupOf(parameter);
+        if (group == AUX_1 || group == AUX_2) group = MOTION_STEREO_AUX_GROUP;
+        for (int bank = 0; bank < MOTION_BANK_GROUPS.length; ++bank) {
+            if (MOTION_BANK_GROUPS[bank] == group) return bank;
+        }
+        return -1;
+    }
+
+    static int motionBankItemCount(int bank) {
+        if (bank < 0 || bank >= MOTION_BANK_GROUPS.length) {
+            throw new IllegalArgumentException("Invalid motion bank");
+        }
+        return MOTION_BANK_GROUPS[bank] == MOTION_STEREO_AUX_GROUP ? 3 : CHANNELS;
+    }
+
+    static int motionBankItemForParameter(int parameter) {
+        int group = groupOf(parameter);
+        int channel = channelOf(parameter);
+        if (group == AUX_1 || group == AUX_2) return channel / 2;
+        return channel;
+    }
+
+    static int motionBankParameter(int bank, int item) {
+        int count = motionBankItemCount(bank);
+        if (item < 0 || item >= count) throw new IllegalArgumentException("Invalid motion item");
+        int group = MOTION_BANK_GROUPS[bank];
+        if (group == MOTION_STEREO_AUX_GROUP) {
+            return channel(AUX_1, item * 2);
+        }
+        return channel(group, item);
     }
 
     static int clamp(int value) {

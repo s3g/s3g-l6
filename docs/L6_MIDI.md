@@ -24,6 +24,20 @@ Android commonly reports the same port by index rather than its friendly name.
 | EFX type | global | 117 |
 | Compressor | global | 119 |
 
+## Stereo-pair AUX convention
+
+The mixer page combines the factory AUX controls into three ganged pairs:
+
+| Stereo pair | Left route | Right route |
+| --- | --- | --- |
+| CH 1/2 | CH 1 → AUX 1 (CC43) | CH 2 → AUX 2 (CC54) |
+| CH 3/4 | CH 3 → AUX 1 (CC45) | CH 4 → AUX 2 (CC56) |
+| CH 5/6 | CH 5 → AUX 1 (CC47) | CH 6 → AUX 2 (CC58) |
+
+Moving a paired send also clears the opposite two routes for that pair. This
+is an application routing convention over two mono buses, not an L6 stereo-bus
+mode.
+
 Program Change 0, 1 and 2 recall hardware scenes A, B and C. The controller
 uses ordinary 7-bit MIDI CC. SysEx and pitch bend are not part of the Mixer
 Control port contract.

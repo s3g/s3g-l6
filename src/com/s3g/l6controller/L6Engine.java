@@ -27,11 +27,18 @@ final class L6Engine {
     static final int LFO_NEGATIVE = 2;
     static final int LFO_MODES = 3;
 
+    static final int LFO_RANGE_OFFSET = 0;
+    static final int LFO_RANGE_FULL = 1;
+
     static final int CROSSFADE_LINEAR = 0;
     static final int CROSSFADE_EQUAL_POWER = 1;
 
+    static final int MOTION_TOUCH = 0;
+    static final int MOTION_LFO = 1;
+
     static final int LFO_SLOTS = 8;
     static final int SCENE_SLOTS = 8;
+    static final int STEREO_AUX_PAIRS = 3;
 
     private static final long ECHO_WINDOW_NS = 250_000_000L;
     private static final long MIN_AUTOMATION_NS = 100_000_000L;
@@ -42,6 +49,7 @@ final class L6Engine {
         boolean enabled;
         int shape = LFO_SINE;
         int mode = LFO_BIPOLAR;
+        int range = LFO_RANGE_OFFSET;
         int depth = 24;
         double rateHz = 0.25;
         long phaseOrigin;
@@ -52,6 +60,7 @@ final class L6Engine {
             result.enabled = enabled;
             result.shape = shape;
             result.mode = mode;
+            result.range = range;
             result.depth = depth;
             result.rateHz = rateHz;
             result.phaseOrigin = phaseOrigin;
@@ -124,6 +133,8 @@ final class L6Engine {
     private final Lfo[] lfos = new Lfo[LFO_SLOTS];
     private final int[][] scenes = new int[SCENE_SLOTS][];
     private final String[] sceneNames = new String[SCENE_SLOTS];
+    private final boolean[] soloed = new boolean[L6Parameters.CHANNELS];
+    private final int[] motionMode = new int[L6Parameters.COUNT];
 
     private boolean auxLinked;
     private final int[] auxAmount = new int[L6Parameters.CHANNELS];
@@ -245,6 +256,7 @@ final class L6Engine {
 
     void armAutomation(int parameter) {
         if (!validParameter(parameter) || !L6Parameters.isContinuous(parameter)) return;
+        selectTouchMode(parameter);
         AutomationLane lane = automation[parameter];
         lane.state = lane.state == AUTOMATION_ARMED ? AUTOMATION_OFF : AUTOMATION_ARMED;
         changed();
@@ -257,6 +269,7 @@ final class L6Engine {
         if (lane.state == AUTOMATION_PLAYING) {
             lane.state = AUTOMATION_OFF;
         } else {
+            selectTouchMode(parameter);
             lane.playOrigin = now;
             lane.state = AUTOMATION_PLAYING;
         }
@@ -301,6 +314,45 @@ final class L6Engine {
         lane.playOrigin = now;
         lane.state = data.playing && !lane.points.isEmpty()
                 ? AUTOMATION_PLAYING : AUTOMATION_OFF;
+        if (lane.state == AUTOMATION_PLAYING) selectTouchMode(parameter);
+    }
+
+    int motionMode(int parameter) {
+        return validParameter(parameter) ? motionMode[parameter] : MOTION_TOUCH;
+    }
+
+    int[] copyMotionModes() {
+        return Arrays.copyOf(motionMode, motionMode.length);
+    }
+
+    void restoreMotionModes(int[] modes, long now) {
+        if (modes == null || modes.length != L6Parameters.COUNT) return;
+        for (int parameter = 0; parameter < modes.length; ++parameter) {
+            motionMode[parameter] = L6Parameters.isContinuous(parameter)
+                    && modes[parameter] == MOTION_LFO ? MOTION_LFO : MOTION_TOUCH;
+        }
+        for (int parameter = 0; parameter < motionMode.length; ++parameter) {
+            if (motionMode[parameter] == MOTION_LFO) {
+                automation[parameter].state = AUTOMATION_OFF;
+            } else {
+                disableLfosFor(parameter);
+            }
+        }
+        tick(now);
+        changed();
+    }
+
+    void setMotionMode(int parameter, int mode, int lfoSlot, long now) {
+        if (!validParameter(parameter) || !L6Parameters.isContinuous(parameter)) return;
+        if (mode == MOTION_LFO) {
+            motionMode[parameter] = MOTION_LFO;
+            automation[parameter].state = AUTOMATION_OFF;
+            if (validLfo(lfoSlot)) lfos[lfoSlot].target = parameter;
+        } else {
+            selectTouchMode(parameter);
+        }
+        tick(now);
+        changed();
     }
 
     Lfo lfo(int slot) {
@@ -308,29 +360,35 @@ final class L6Engine {
     }
 
     void configureLfo(int slot, int target, boolean enabled, int shape, int mode,
-                      int depth, double rateHz, long now) {
+                      int range, int depth, double rateHz, long now) {
         if (!validLfo(slot) || !validParameter(target) || !L6Parameters.isContinuous(target)) return;
         Lfo lfo = lfos[slot];
         lfo.target = target;
         lfo.enabled = enabled;
         lfo.shape = Math.floorMod(shape, LFO_SHAPES);
         lfo.mode = Math.floorMod(mode, LFO_MODES);
+        lfo.range = range == LFO_RANGE_FULL ? LFO_RANGE_FULL : LFO_RANGE_OFFSET;
         lfo.depth = L6Parameters.clamp(depth);
         lfo.rateHz = Math.max(0.02, Math.min(10.0, rateHz));
         if (lfo.phaseOrigin == 0) lfo.phaseOrigin = now;
+        if (enabled) selectLfoMode(target);
         changed();
     }
 
     void setLfoEnabled(int slot, boolean enabled, long now) {
         if (!validLfo(slot)) return;
         lfos[slot].enabled = enabled;
-        if (enabled) lfos[slot].phaseOrigin = now;
+        if (enabled) {
+            selectLfoMode(lfos[slot].target);
+            lfos[slot].phaseOrigin = now;
+        }
         changed();
     }
 
     void setLfoTarget(int slot, int target) {
         if (!validLfo(slot) || !validParameter(target) || !L6Parameters.isContinuous(target)) return;
         lfos[slot].target = target;
+        selectLfoMode(target);
         changed();
     }
 
@@ -343,6 +401,12 @@ final class L6Engine {
     void setLfoMode(int slot, int mode) {
         if (!validLfo(slot)) return;
         lfos[slot].mode = Math.floorMod(mode, LFO_MODES);
+        changed();
+    }
+
+    void setLfoRange(int slot, int range) {
+        if (!validLfo(slot)) return;
+        lfos[slot].range = range == LFO_RANGE_FULL ? LFO_RANGE_FULL : LFO_RANGE_OFFSET;
         changed();
     }
 
@@ -431,6 +495,90 @@ final class L6Engine {
         return validChannel(channel) ? auxBalance[channel] : 64;
     }
 
+    /**
+     * Returns the shared send amount for a stereo channel pair. The left
+     * channel feeds AUX 1 and the right channel feeds AUX 2.
+     */
+    int stereoAuxAmount(int pair) {
+        if (!validStereoPair(pair)) return 0;
+        int leftChannel = pair * 2;
+        int rightChannel = leftChannel + 1;
+        int left = base[L6Parameters.channel(L6Parameters.AUX_1, leftChannel)];
+        int right = base[L6Parameters.channel(L6Parameters.AUX_2, rightChannel)];
+        return Math.max(left, right);
+    }
+
+    /**
+     * Gangs the intended stereo routes and clears the two crossed routes so
+     * the paired mono buses carry left and right rather than two mono sums.
+     */
+    void setStereoAuxAmount(int pair, int value, long now) {
+        if (!validStereoPair(pair)) return;
+        value = L6Parameters.clamp(value);
+        int leftChannel = pair * 2;
+        int rightChannel = leftChannel + 1;
+        setBaseAndEmit(L6Parameters.channel(L6Parameters.AUX_1, leftChannel), value, now);
+        setBaseAndEmit(L6Parameters.channel(L6Parameters.AUX_2, rightChannel), value, now);
+        setBaseAndEmit(L6Parameters.channel(L6Parameters.AUX_2, leftChannel), 0, now);
+        setBaseAndEmit(L6Parameters.channel(L6Parameters.AUX_1, rightChannel), 0, now);
+        syncAuxDerived(leftChannel);
+        syncAuxDerived(rightChannel);
+    }
+
+    int stereoAuxMotionValue(int pair) {
+        if (!validStereoPair(pair)) return 0;
+        int leader = stereoAuxLeader(pair);
+        return stereoAuxMotionActive(pair) ? effective[leader] : stereoAuxAmount(pair);
+    }
+
+    void beginStereoAuxTouch(int pair, long now) {
+        if (!validStereoPair(pair)) return;
+        beginTouch(stereoAuxLeader(pair), now);
+    }
+
+    void touchStereoAux(int pair, int value, long now) {
+        if (!validStereoPair(pair)) return;
+        value = L6Parameters.clamp(value);
+        int leftChannel = pair * 2;
+        int rightChannel = leftChannel + 1;
+        touch(stereoAuxLeader(pair), value, now);
+        setBaseAndEmit(L6Parameters.channel(L6Parameters.AUX_2, rightChannel), value, now);
+        setBaseAndEmit(L6Parameters.channel(L6Parameters.AUX_2, leftChannel), 0, now);
+        setBaseAndEmit(L6Parameters.channel(L6Parameters.AUX_1, rightChannel), 0, now);
+        syncAuxDerived(leftChannel);
+        syncAuxDerived(rightChannel);
+    }
+
+    void endStereoAuxTouch(int pair, long now) {
+        if (!validStereoPair(pair)) return;
+        endTouch(stereoAuxLeader(pair), now);
+    }
+
+    boolean soloed(int channel) {
+        return validChannel(channel) && soloed[channel];
+    }
+
+    boolean soloActive() {
+        for (boolean selected : soloed) {
+            if (selected) return true;
+        }
+        return false;
+    }
+
+    void toggleSolo(int channel, long now) {
+        if (!validChannel(channel)) return;
+        soloed[channel] = !soloed[channel];
+        tick(now);
+        changed();
+    }
+
+    void clearSolo(long now) {
+        if (!soloActive()) return;
+        Arrays.fill(soloed, false);
+        tick(now);
+        changed();
+    }
+
     void setAuxAmount(int channel, int value, long now) {
         if (!validChannel(channel)) return;
         auxAmount[channel] = L6Parameters.clamp(value);
@@ -512,6 +660,7 @@ final class L6Engine {
 
     boolean tick(long now) {
         boolean wasMorphing = morphing;
+        boolean soloing = soloActive();
         if (morphing) {
             double amount = Math.min(1.0, Math.max(0.0,
                     (now - morphOrigin) / (double) morphDuration));
@@ -527,13 +676,27 @@ final class L6Engine {
         for (int parameter = 0; parameter < base.length; ++parameter) {
             int value = base[parameter];
             AutomationLane lane = automation[parameter];
-            if (!touched[parameter] && lane.state == AUTOMATION_PLAYING && !lane.points.isEmpty()) {
+            if (!touched[parameter] && motionMode[parameter] == MOTION_TOUCH
+                    && lane.state == AUTOMATION_PLAYING && !lane.points.isEmpty()) {
                 value = lane.valueAt(now);
             }
-            if (!touched[parameter]) value = modulatedValue(parameter, value, now);
+            if (!touched[parameter] && motionMode[parameter] == MOTION_LFO) {
+                value = modulatedValue(parameter, value, now);
+            }
+            if (soloing && L6Parameters.groupOf(parameter) == L6Parameters.MUTE) {
+                value = soloed[L6Parameters.channelOf(parameter)] ? 0 : 127;
+            }
             int previous = effective[parameter];
             emit(parameter, value, now, false);
             emitted |= previous != effective[parameter];
+        }
+        for (int pair = 0; pair < STEREO_AUX_PAIRS; ++pair) {
+            if (!stereoAuxMotionActive(pair)) continue;
+            int leader = stereoAuxLeader(pair);
+            int follower = L6Parameters.channel(L6Parameters.AUX_2, pair * 2 + 1);
+            int previous = effective[follower];
+            emit(follower, effective[leader], now, false);
+            emitted |= previous != effective[follower];
         }
         if (wasMorphing != morphing) changed();
         return emitted;
@@ -546,6 +709,10 @@ final class L6Engine {
             double phase = ((now - lfo.phaseOrigin) * 1e-9 * lfo.rateHz) % 1.0;
             if (phase < 0) phase += 1.0;
             double wave = wave(lfo.shape, phase);
+            if (lfo.range == LFO_RANGE_FULL) {
+                result = (wave + 1.0) * 63.5;
+                continue;
+            }
             if (lfo.mode == LFO_POSITIVE) {
                 result += (wave + 1.0) * 0.5 * lfo.depth;
             } else if (lfo.mode == LFO_NEGATIVE) {
@@ -622,6 +789,41 @@ final class L6Engine {
         }
     }
 
+    private void selectTouchMode(int parameter) {
+        if (!validParameter(parameter) || !L6Parameters.isContinuous(parameter)) return;
+        motionMode[parameter] = MOTION_TOUCH;
+        disableLfosFor(parameter);
+    }
+
+    private void selectLfoMode(int parameter) {
+        if (!validParameter(parameter) || !L6Parameters.isContinuous(parameter)) return;
+        motionMode[parameter] = MOTION_LFO;
+        automation[parameter].state = AUTOMATION_OFF;
+    }
+
+    private void disableLfosFor(int parameter) {
+        for (Lfo lfo : lfos) {
+            if (lfo.target == parameter) lfo.enabled = false;
+        }
+    }
+
+    private int stereoAuxLeader(int pair) {
+        return L6Parameters.channel(L6Parameters.AUX_1, pair * 2);
+    }
+
+    private boolean stereoAuxMotionActive(int pair) {
+        int leader = stereoAuxLeader(pair);
+        AutomationLane lane = automation[leader];
+        if (touched[leader]) return true;
+        if (motionMode[leader] == MOTION_TOUCH && lane.state == AUTOMATION_PLAYING
+                && !lane.points.isEmpty()) return true;
+        if (motionMode[leader] != MOTION_LFO) return false;
+        for (Lfo lfo : lfos) {
+            if (lfo.enabled && lfo.target == leader) return true;
+        }
+        return false;
+    }
+
     private void setBaseAndEmit(int parameter, int value, long now) {
         value = L6Parameters.clamp(value);
         base[parameter] = value;
@@ -648,6 +850,10 @@ final class L6Engine {
 
     private static boolean validChannel(int channel) {
         return channel >= 0 && channel < L6Parameters.CHANNELS;
+    }
+
+    private static boolean validStereoPair(int pair) {
+        return pair >= 0 && pair < STEREO_AUX_PAIRS;
     }
 
     private static boolean validLfo(int slot) {
