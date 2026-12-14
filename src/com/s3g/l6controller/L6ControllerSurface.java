@@ -645,8 +645,10 @@ final class L6ControllerSurface extends View {
 
         text(canvas, activity.midiStatus(), 48, 146, 15,
                 activity.midiConnected() ? CONNECTED : WARNING, Paint.Align.LEFT);
-        text(canvas, "USB HOST  /  L6 MIXER CONTROL PORT 2", 48, 184, 11, VALUE, Paint.Align.LEFT);
-        button(canvas, new RectF(48, 220, 232, 264), "RESCAN", false, ACTION_RESCAN);
+        text(canvas, "USB PORT 2  /  BLE MIDI IN + OUT", 48, 184, 11, VALUE, Paint.Align.LEFT);
+        button(canvas, new RectF(48, 220, 300, 264), "RESCAN USB / BLE", false, ACTION_RESCAN);
+        text(canvas, "BLE REQUIRES ANDROID NEARBY-DEVICES ACCESS.",
+                48, 300, 10, VALUE, Paint.Align.LEFT);
 
         text(canvas, "MIDI CHANNEL", 48, 338, 12, LABEL, Paint.Align.LEFT);
         button(canvas, new RectF(48, 362, 110, 406), "−", false, ACTION_CHANNEL_DOWN);

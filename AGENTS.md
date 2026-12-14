@@ -1,7 +1,7 @@
 # Repository working rules
 
-- The primary hardware target is the Samsung Galaxy Tab S 8.4 SM-T700 running
-  LineageOS 21, connected as USB host to a separately powered Zoom LiveTrak L6.
+- The primary hardware target is the SM-T700 running Android 14, connected to
+  a separately powered Zoom LiveTrak L6 by USB host or bidirectional BLE MIDI.
 - Preserve the package ID, factory MIDI map, scene/state compatibility, and the
   dependency-free command-line build unless an intentional migration is agreed.
 - Do not send a full state automatically when MIDI connects. An unexpected

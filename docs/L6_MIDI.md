@@ -1,8 +1,14 @@
 # Zoom L6 MIDI contract
 
 The L6 exposes three virtual USB MIDI ports. This app uses port 2, named
-**L6 Mixer Control Port** on macOS and `MIDIIN2/MIDIOUT2 (ZOOM L6)` on Windows.
-Android commonly reports the same port by index rather than its friendly name.
+**L6 Mixer Control Port**. Android commonly reports the port by index rather
+than its friendly name.
+
+The same CC and Program Change messages can use a bidirectional BLE MIDI
+adapter connected to the physical L6 MIDI IN/OUT jacks. For that transport,
+**Mixer Control via MIDI** must be enabled, **MIDI Out Mode** must be **Out**,
+and the L6 and app MIDI channels must match. Android Nearby-devices permission
+is required for scanning and connecting. BLE connection does not push state.
 
 ## Factory CC map
 

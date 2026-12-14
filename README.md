@@ -1,15 +1,16 @@
 # s3g L6 Controller
 
 A performance-oriented Android MIDI controller for the Zoom LiveTrak L6,
-designed for the Samsung Galaxy Tab S 8.4 SM-T700 running LineageOS 21.
+designed for the SM-T700 running Android 14.
 
-The app connects directly to the L6 as a USB host and opens the second virtual
-MIDI port, **L6 Mixer Control Port**. It does not need a computer in the live
-control path.
+The app can connect directly to the L6 as a USB host and open the second virtual
+MIDI port, **L6 Mixer Control Port**, or use a bidirectional standard BLE MIDI
+adapter connected to the L6 MIDI IN/OUT jacks. It does not need a computer in
+the live control path.
 
 ## Initial feature set
 
-- Six bidirectional Mackie-style channel strips with touch takeover and
+- Six bidirectional mixer channel strips with touch takeover and
   incoming-CC feedback
 - Large level, automation, pan, mute and virtual-solo controls on the first
   mixer page
@@ -43,7 +44,7 @@ not change its internal audio topology.
 Buttons provide an immediate high-contrast pressed state and request Android's
 virtual-key haptic feedback. Active mutes are red and active solos are yellow.
 
-## Hardware connection
+## USB connection
 
 1. Power the L6 from its dedicated right-side USB-C power port.
 2. Put the SM-T700 in USB host mode with a Micro-USB OTG adapter.
@@ -53,6 +54,19 @@ virtual-key haptic feedback. Active mutes are red and active solos are yellow.
 
 The tablet cannot normally charge through its Micro-USB connector while it is
 acting as USB host. Use a compatible powered OTG arrangement for long sessions.
+
+## BLE MIDI connection
+
+1. Connect a bidirectional BLE MIDI adapter to both L6 MIDI IN and MIDI OUT.
+2. In Zoom L6 Editor, enable **Mixer Control via MIDI**, set **MIDI Out Mode**
+   to **Out**, and match the app's MIDI channel.
+3. Power the adapter if the L6 MIDI OUT does not provide power.
+4. Start the app, allow Android **Nearby devices** access, open **Setup**, and
+   press **RESCAN USB / BLE**. The app scans only for the standard BLE MIDI
+   service and opens its input and output ports.
+
+The tablet USB connector remains available for its normal charger while BLE
+MIDI is in use. Connecting still never pushes the saved tablet state to the L6.
 
 ## Build
 

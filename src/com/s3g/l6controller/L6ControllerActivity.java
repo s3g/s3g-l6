@@ -1,7 +1,10 @@
 package com.s3g.l6controller;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -12,6 +15,8 @@ import android.widget.Toast;
 
 public final class L6ControllerActivity extends Activity
         implements L6MidiConnection.Listener, L6Engine.Output {
+    private static final int REQUEST_BLE_MIDI_PERMISSIONS = 701;
+
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private L6Engine engine;
     private L6MidiConnection midi;
@@ -19,7 +24,7 @@ public final class L6ControllerActivity extends Activity
     private L6StateStore stateStore;
     private L6StateStore.Settings settings;
     private boolean running;
-    private String midiStatus = "CONNECT L6 WITH USB OTG";
+    private String midiStatus = "CONNECT ZOOM L6 USB OR BLE MIDI";
     private boolean midiConnected;
     private int hardwareScene = -1;
 
@@ -48,6 +53,7 @@ public final class L6ControllerActivity extends Activity
         midi = new L6MidiConnection(this, mainHandler, this);
         surface = new L6ControllerSurface(this, engine);
         setContentView(surface);
+        requestBleMidiPermissions();
     }
 
     @Override
@@ -73,6 +79,15 @@ public final class L6ControllerActivity extends Activity
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) enterImmersiveMode();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions,
+                                           int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_BLE_MIDI_PERMISSIONS && midi != null) {
+            midi.rescan();
+        }
     }
 
     @Override
@@ -144,6 +159,7 @@ public final class L6ControllerActivity extends Activity
     }
 
     void rescanMidi() {
+        requestBleMidiPermissions();
         midi.rescan();
     }
 
@@ -153,6 +169,24 @@ public final class L6ControllerActivity extends Activity
 
     void message(String text) {
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+    }
+
+    private void requestBleMidiPermissions() {
+        if (Build.VERSION.SDK_INT >= 31) {
+            if (checkSelfPermission(Manifest.permission.BLUETOOTH_SCAN)
+                    != PackageManager.PERMISSION_GRANTED
+                    || checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)
+                    != PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(new String[] {
+                        Manifest.permission.BLUETOOTH_SCAN,
+                        Manifest.permission.BLUETOOTH_CONNECT
+                }, REQUEST_BLE_MIDI_PERMISSIONS);
+            }
+        } else if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] {Manifest.permission.ACCESS_FINE_LOCATION},
+                    REQUEST_BLE_MIDI_PERMISSIONS);
+        }
     }
 
     private void enterImmersiveMode() {
