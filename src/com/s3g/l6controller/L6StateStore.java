@@ -10,11 +10,16 @@ import org.json.JSONObject;
 /** Versioned local persistence. Mixer writes remain explicit and separate. */
 final class L6StateStore {
     static final class Settings {
+        static final int SKIN_BLUE = 0;
+        static final int SKIN_LIGHT_GRAY = 1;
+        static final int SKIN_HIGH_CONTRAST = 2;
+
         int midiChannel;
         long morphMs = 1500;
         int selectedEqChannel;
         int motionTarget = L6Parameters.channel(L6Parameters.LEVEL, 0);
         int selectedLfo;
+        int skin = SKIN_BLUE;
     }
 
     private static final String PREFS = "s3g_l6_controller";
@@ -34,9 +39,11 @@ final class L6StateStore {
             root.put("selectedEqChannel", settings.selectedEqChannel);
             root.put("motionTarget", settings.motionTarget);
             root.put("selectedLfo", settings.selectedLfo);
+            root.put("skin", settings.skin);
             root.put("motionModes", integers(engine.copyMotionModes()));
             root.put("base", integers(engine.copyBase()));
             root.put("auxLinked", engine.auxLinked());
+            root.put("stereoAuxLinked", engine.stereoAuxLinked());
 
             JSONObject crossfade = new JSONObject();
             crossfade.put("a", engine.crossfadeA());
@@ -110,7 +117,11 @@ final class L6StateStore {
             }
             settings.selectedLfo = bounded(root.optInt("selectedLfo", 0), 0,
                     L6Engine.LFO_SLOTS - 1);
+            settings.skin = bounded(root.optInt("skin", Settings.SKIN_BLUE),
+                    Settings.SKIN_BLUE, Settings.SKIN_HIGH_CONTRAST);
             engine.setAuxLinked(root.optBoolean("auxLinked", false));
+            // Older states predate this switch and always used the stereo-pair convention.
+            engine.setStereoAuxLinked(root.optBoolean("stereoAuxLinked", true));
 
             JSONObject crossfade = root.optJSONObject("crossfade");
             if (crossfade != null) {

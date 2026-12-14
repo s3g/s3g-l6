@@ -32,6 +32,10 @@ final class L6Parameters {
             LEVEL, PAN, EQ_HIGH, EQ_MID, EQ_LOW, EQ_MID_FREQUENCY,
             MOTION_STEREO_AUX_GROUP, EFX_SEND
     };
+    static final int[] MOTION_MONO_AUX_BANK_GROUPS = {
+            LEVEL, PAN, EQ_HIGH, EQ_MID, EQ_LOW, EQ_MID_FREQUENCY,
+            AUX_1, AUX_2, EFX_SEND
+    };
 
     static final int[] FACTORY_CC = new int[COUNT];
     static final int[] DEFAULT_VALUE = new int[COUNT];
@@ -109,36 +113,60 @@ final class L6Parameters {
     }
 
     static int motionBankForParameter(int parameter) {
+        return motionBankForParameter(parameter, true);
+    }
+
+    static int motionBankForParameter(int parameter, boolean stereoAuxLinked) {
         int group = groupOf(parameter);
-        if (group == AUX_1 || group == AUX_2) group = MOTION_STEREO_AUX_GROUP;
-        for (int bank = 0; bank < MOTION_BANK_GROUPS.length; ++bank) {
-            if (MOTION_BANK_GROUPS[bank] == group) return bank;
+        if (stereoAuxLinked && (group == AUX_1 || group == AUX_2)) {
+            group = MOTION_STEREO_AUX_GROUP;
+        }
+        int[] groups = motionBankGroups(stereoAuxLinked);
+        for (int bank = 0; bank < groups.length; ++bank) {
+            if (groups[bank] == group) return bank;
         }
         return -1;
     }
 
     static int motionBankItemCount(int bank) {
-        if (bank < 0 || bank >= MOTION_BANK_GROUPS.length) {
+        return motionBankItemCount(bank, true);
+    }
+
+    static int motionBankItemCount(int bank, boolean stereoAuxLinked) {
+        int[] groups = motionBankGroups(stereoAuxLinked);
+        if (bank < 0 || bank >= groups.length) {
             throw new IllegalArgumentException("Invalid motion bank");
         }
-        return MOTION_BANK_GROUPS[bank] == MOTION_STEREO_AUX_GROUP ? 3 : CHANNELS;
+        return groups[bank] == MOTION_STEREO_AUX_GROUP ? 3 : CHANNELS;
     }
 
     static int motionBankItemForParameter(int parameter) {
+        return motionBankItemForParameter(parameter, true);
+    }
+
+    static int motionBankItemForParameter(int parameter, boolean stereoAuxLinked) {
         int group = groupOf(parameter);
         int channel = channelOf(parameter);
-        if (group == AUX_1 || group == AUX_2) return channel / 2;
+        if (stereoAuxLinked && (group == AUX_1 || group == AUX_2)) return channel / 2;
         return channel;
     }
 
     static int motionBankParameter(int bank, int item) {
-        int count = motionBankItemCount(bank);
+        return motionBankParameter(bank, item, true);
+    }
+
+    static int motionBankParameter(int bank, int item, boolean stereoAuxLinked) {
+        int count = motionBankItemCount(bank, stereoAuxLinked);
         if (item < 0 || item >= count) throw new IllegalArgumentException("Invalid motion item");
-        int group = MOTION_BANK_GROUPS[bank];
+        int group = motionBankGroups(stereoAuxLinked)[bank];
         if (group == MOTION_STEREO_AUX_GROUP) {
             return channel(AUX_1, item * 2);
         }
         return channel(group, item);
+    }
+
+    static int[] motionBankGroups(boolean stereoAuxLinked) {
+        return stereoAuxLinked ? MOTION_BANK_GROUPS : MOTION_MONO_AUX_BANK_GROUPS;
     }
 
     static int clamp(int value) {

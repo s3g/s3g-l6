@@ -42,7 +42,8 @@ The mixer page combines the factory AUX controls into three ganged pairs:
 
 Moving a paired send also clears the opposite two routes for that pair. This
 is an application routing convention over two mono buses, not an L6 stereo-bus
-mode.
+mode. Disable **Stereo AUX** on Sends / EQ to expose all twelve AUX 1 and AUX 2
+parameters independently. Switching modes does not send MIDI or alter values.
 
 Program Change 0, 1 and 2 recall hardware scenes A, B and C. The controller
 uses ordinary 7-bit MIDI CC. SysEx and pitch bend are not part of the Mixer

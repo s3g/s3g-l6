@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+<title id="title">Stereo Sends and EQ page diagram</title>
+<desc id="desc">Clean vector diagram of linked stereo AUX sends and four-band EQ across six channels.</desc>
+<rect x="0" y="0" width="1280" height="800" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="80" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<text x="18" y="49" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">s3g  L6 CONTROLLER</text>
+<rect x="280" y="12" width="110" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="335" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MIX</text>
+<rect x="400" y="12" width="165" height="56" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="482.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">SENDS / EQ</text>
+<rect x="575" y="12" width="110" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="630" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">XFADE</text>
+<rect x="695" y="12" width="125" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="757.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MOTION</text>
+<rect x="830" y="12" width="155" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="907.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">LFO SETUP</text>
+<rect x="995" y="12" width="130" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1060" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SCENES</text>
+<rect x="1135" y="12" width="127" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1198.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SETUP</text>
+<rect x="0" y="758" width="1280" height="42" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<text x="18" y="784" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500">CONNECT ZOOM L6 USB OR BLE MIDI</text>
+<text x="1262" y="784" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">FACTORY MAP  /  CH 1  /  7-BIT CC</text>
+<rect x="18" y="94" width="242" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="139" y="125" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">FX TYPE  ECHO</text>
+<rect x="276" y="94" width="242" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="397" y="125" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">COMPRESSOR</text>
+<rect x="534" y="94" width="208" height="54" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="638" y="125" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">STEREO AUX</text>
+<text x="760" y="126" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">PAIRED: ODD → AUX 1  /  EVEN → AUX 2</text>
+<rect x="18" y="160" width="197.33333333333334" height="584" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="18" y="160" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="18" y1="161" x2="215.33333333333334" y2="161" stroke="#171717" stroke-width="2"/>
+<text x="27" y="181" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 1  /  PAIR 1</text>
+<text x="28" y="228" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">HI</text>
+<rect x="67" y="202" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="77" y1="223" x2="195.33333333333334" y2="223" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="154.83333333333331" y="207" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="198.33333333333334" y="217" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">6 dB</text>
+<text x="28" y="278" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID F</text>
+<rect x="67" y="252" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="77" y1="273" x2="195.33333333333334" y2="273" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="125.25" y="257" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="198.33333333333334" y="267" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">910 Hz</text>
+<text x="28" y="328" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID</text>
+<rect x="67" y="302" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="77" y1="323" x2="195.33333333333334" y2="323" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="138.26666666666668" y="307" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="198.33333333333334" y="317" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">2 dB</text>
+<text x="28" y="378" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LOW</text>
+<rect x="67" y="352" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="77" y1="373" x2="195.33333333333334" y2="373" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="112.23333333333335" y="357" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="198.33333333333334" y="367" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">-5 dB</text>
+<text x="28" y="421" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ST 1/2  L → AUX 1</text>
+<rect x="28" y="429" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="38" y1="456" x2="195.33333333333334" y2="456" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="51.879999999999995" y="434" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="28" y="513" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">EFX SEND</text>
+<rect x="28" y="521" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="38" y1="548" x2="195.33333333333334" y2="548" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="114.81333333333335" y="526" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="116.66666666666667" y="626" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LINKED SEND CONTROL</text>
+<text x="116.66666666666667" y="652" text-anchor="middle" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">L → AUX 1</text>
+<rect x="227.33333333333334" y="160" width="197.33333333333334" height="584" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="227.33333333333334" y="160" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="227.33333333333334" y1="161" x2="424.6666666666667" y2="161" stroke="#171717" stroke-width="2"/>
+<text x="236.33333333333334" y="181" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 2  /  PAIR 1</text>
+<text x="237.33333333333334" y="228" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">HI</text>
+<rect x="276.33333333333337" y="202" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="286.33333333333337" y1="223" x2="404.66666666666674" y2="223" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="338.1333333333334" y="207" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="407.66666666666674" y="217" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">-1 dB</text>
+<text x="237.33333333333334" y="278" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID F</text>
+<rect x="276.33333333333337" y="252" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="286.33333333333337" y1="273" x2="404.66666666666674" y2="273" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="354.70000000000005" y="257" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="407.66666666666674" y="267" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">910 Hz</text>
+<text x="237.33333333333334" y="328" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID</text>
+<rect x="276.33333333333337" y="302" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="286.33333333333337" y1="323" x2="404.66666666666674" y2="323" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="319.20000000000005" y="307" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="407.66666666666674" y="317" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">-5 dB</text>
+<text x="237.33333333333334" y="378" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LOW</text>
+<rect x="276.33333333333337" y="352" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="286.33333333333337" y1="373" x2="404.66666666666674" y2="373" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="344.05000000000007" y="357" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="407.66666666666674" y="367" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">1 dB</text>
+<text x="237.33333333333334" y="421" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ST 1/2  R → AUX 2</text>
+<rect x="237.33333333333334" y="429" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="247.33333333333334" y1="456" x2="404.6666666666667" y2="456" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="261.21333333333337" y="434" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="237.33333333333334" y="513" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">EFX SEND</text>
+<rect x="237.33333333333334" y="521" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="247.33333333333334" y1="548" x2="404.6666666666667" y2="548" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="368.20000000000005" y="526" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="326" y="626" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LINKED SEND CONTROL</text>
+<text x="326" y="652" text-anchor="middle" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R → AUX 2</text>
+<rect x="436.6666666666667" y="160" width="197.33333333333334" height="584" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="436.6666666666667" y="160" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="436.6666666666667" y1="161" x2="634" y2="161" stroke="#171717" stroke-width="2"/>
+<text x="445.6666666666667" y="181" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 3  /  PAIR 2</text>
+<text x="446.6666666666667" y="228" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">HI</text>
+<rect x="485.6666666666667" y="202" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="495.6666666666667" y1="223" x2="614" y2="223" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="571.1333333333333" y="207" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="617" y="217" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">5 dB</text>
+<text x="446.6666666666667" y="278" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID F</text>
+<rect x="485.6666666666667" y="252" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="495.6666666666667" y1="273" x2="614" y2="273" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="575.8666666666667" y="257" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="617" y="267" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">910 Hz</text>
+<text x="446.6666666666667" y="328" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID</text>
+<rect x="485.6666666666667" y="302" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="495.6666666666667" y1="323" x2="614" y2="323" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="585.3333333333334" y="307" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="617" y="317" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">9 dB</text>
+<text x="446.6666666666667" y="378" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LOW</text>
+<rect x="485.6666666666667" y="352" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="495.6666666666667" y1="373" x2="614" y2="373" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="542.7333333333333" y="357" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="617" y="367" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">-2 dB</text>
+<text x="446.6666666666667" y="421" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ST 3/4  L → AUX 1</text>
+<rect x="446.6666666666667" y="429" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="456.6666666666667" y1="456" x2="614" y2="456" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="574.3866666666667" y="434" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="446.6666666666667" y="513" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">EFX SEND</text>
+<rect x="446.6666666666667" y="521" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="456.6666666666667" y1="548" x2="614" y2="548" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="456.3866666666667" y="526" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="535.3333333333334" y="626" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LINKED SEND CONTROL</text>
+<text x="535.3333333333334" y="652" text-anchor="middle" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">L → AUX 1</text>
+<rect x="646" y="160" width="197.33333333333334" height="584" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="646" y="160" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="646" y1="161" x2="843.3333333333334" y2="161" stroke="#171717" stroke-width="2"/>
+<text x="655" y="181" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 4  /  PAIR 2</text>
+<text x="656" y="228" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">HI</text>
+<rect x="695" y="202" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="705" y1="223" x2="823.3333333333334" y2="223" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="767.45" y="207" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="826.3333333333334" y="217" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">2 dB</text>
+<text x="656" y="278" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID F</text>
+<rect x="695" y="252" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="705" y1="273" x2="823.3333333333334" y2="273" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="774.55" y="257" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="826.3333333333334" y="267" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">910 Hz</text>
+<text x="656" y="328" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID</text>
+<rect x="695" y="302" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="705" y1="323" x2="823.3333333333334" y2="323" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="761.5333333333333" y="307" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="826.3333333333334" y="317" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">1 dB</text>
+<text x="656" y="378" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LOW</text>
+<rect x="695" y="352" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="705" y1="373" x2="823.3333333333334" y2="373" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="781.65" y="357" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="826.3333333333334" y="367" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">6 dB</text>
+<text x="656" y="421" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ST 3/4  R → AUX 2</text>
+<rect x="656" y="429" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="666" y1="456" x2="823.3333333333334" y2="456" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="783.72" y="434" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="656" y="513" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">EFX SEND</text>
+<rect x="656" y="521" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="666" y1="548" x2="823.3333333333334" y2="548" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="668.8666666666667" y="526" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="744.6666666666666" y="626" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LINKED SEND CONTROL</text>
+<text x="744.6666666666666" y="652" text-anchor="middle" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R → AUX 2</text>
+<rect x="855.3333333333334" y="160" width="197.33333333333334" height="584" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="855.3333333333334" y="160" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="855.3333333333334" y1="161" x2="1052.6666666666667" y2="161" stroke="#171717" stroke-width="2"/>
+<text x="864.3333333333334" y="181" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 5  /  PAIR 3</text>
+<text x="865.3333333333334" y="228" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">HI</text>
+<rect x="904.3333333333334" y="202" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="914.3333333333334" y1="223" x2="1032.6666666666667" y2="223" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="999.2666666666667" y="207" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1035.6666666666667" y="217" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">8 dB</text>
+<text x="865.3333333333334" y="278" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID F</text>
+<rect x="904.3333333333334" y="252" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="914.3333333333334" y1="273" x2="1032.6666666666667" y2="273" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="955.4833333333333" y="257" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1035.6666666666667" y="267" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">910 Hz</text>
+<text x="865.3333333333334" y="328" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID</text>
+<rect x="904.3333333333334" y="302" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="914.3333333333334" y1="323" x2="1032.6666666666667" y2="323" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="948.3833333333333" y="307" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1035.6666666666667" y="317" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">-5 dB</text>
+<text x="865.3333333333334" y="378" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LOW</text>
+<rect x="904.3333333333334" y="352" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="914.3333333333334" y1="373" x2="1032.6666666666667" y2="373" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="980.3333333333334" y="357" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1035.6666666666667" y="367" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">3 dB</text>
+<text x="865.3333333333334" y="421" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ST 5/6  L → AUX 1</text>
+<rect x="865.3333333333334" y="429" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="875.3333333333334" y1="456" x2="1032.6666666666667" y2="456" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="882.9200000000001" y="434" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="865.3333333333334" y="513" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">EFX SEND</text>
+<rect x="865.3333333333334" y="521" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="875.3333333333334" y1="548" x2="1032.6666666666667" y2="548" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="873.48" y="526" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="954" y="626" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LINKED SEND CONTROL</text>
+<text x="954" y="652" text-anchor="middle" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">L → AUX 1</text>
+<rect x="1064.6666666666667" y="160" width="197.33333333333334" height="584" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="1064.6666666666667" y="160" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="1064.6666666666667" y1="161" x2="1262" y2="161" stroke="#171717" stroke-width="2"/>
+<text x="1073.6666666666667" y="181" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 6  /  PAIR 3</text>
+<text x="1074.6666666666667" y="228" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">HI</text>
+<rect x="1113.6666666666667" y="202" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1123.6666666666667" y1="223" x2="1242" y2="223" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="1196.7666666666667" y="207" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1245" y="217" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">5 dB</text>
+<text x="1074.6666666666667" y="278" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID F</text>
+<rect x="1113.6666666666667" y="252" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1123.6666666666667" y1="273" x2="1242" y2="273" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="1175.4666666666667" y="257" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1245" y="267" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">910 Hz</text>
+<text x="1074.6666666666667" y="328" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MID</text>
+<rect x="1113.6666666666667" y="302" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1123.6666666666667" y1="323" x2="1242" y2="323" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="1206.2333333333333" y="307" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1245" y="317" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">7 dB</text>
+<text x="1074.6666666666667" y="378" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LOW</text>
+<rect x="1113.6666666666667" y="352" width="138.33333333333334" height="42" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1123.6666666666667" y1="373" x2="1242" y2="373" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="1215.7" y="357" width="10" height="32" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1245" y="367" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">10 dB</text>
+<text x="1074.6666666666667" y="421" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ST 5/6  R → AUX 2</text>
+<rect x="1074.6666666666667" y="429" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1084.6666666666667" y1="456" x2="1242" y2="456" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="1092.2533333333333" y="434" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1074.6666666666667" y="513" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">EFX SEND</text>
+<rect x="1074.6666666666667" y="521" width="177.33333333333334" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1084.6666666666667" y1="548" x2="1242" y2="548" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="1085.96" y="526" width="10" height="44" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1163.3333333333335" y="626" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">LINKED SEND CONTROL</text>
+<text x="1163.3333333333335" y="652" text-anchor="middle" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R → AUX 2</text>
+</svg>

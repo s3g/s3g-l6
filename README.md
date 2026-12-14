@@ -14,8 +14,10 @@ the live control path.
   incoming-CC feedback
 - Large level, automation, pan, mute and virtual-solo controls on the first
   mixer page
-- Four-band EQ, stereo-pair AUX and internal EFX sends on a second channel page
-- Ganged stereo-pair sends: CH 1/3/5 feed AUX 1 while CH 2/4/6 feed AUX 2
+- Four-band EQ, switchable stereo-pair or dual-mono AUX, and internal EFX sends
+  on a second channel page
+- Ganged stereo-pair sends when enabled: CH 1/3/5 feed AUX 1 while
+  CH 2/4/6 feed AUX 2
 - Assignable channel crossfader
 - Level touch automation arm, playback and clear controls directly beside all
   six animated faders, plus per-target automation on the Motion page
@@ -24,8 +26,9 @@ the live control path.
 - Multi-select virtual solo using the six L6 mute controls; clearing the last
   solo restores the underlying mute state
 - Eight assignable LFO slots with sine, triangle, square and saw shapes
-- Banked Motion controls for Level, Pan, four EQ controls, stereo AUX and EFX.
-  Channel banks show six faders; stereo AUX shows the three linked channel pairs
+- Banked Motion controls for Level, Pan, four EQ controls, AUX and EFX.
+  Stereo AUX shows three linked pairs; dual-mono mode exposes separate six-fader
+  AUX 1 and AUX 2 banks
 - Direct ARM, PLAY and CLEAR controls on every Motion fader for uncomplicated
   multi-channel gesture recording
 - A saved TOUCH/LFO mode switch for every bank item; switching modes preserves
@@ -34,15 +37,23 @@ the live control path.
   full-range 0–127 waveform output
 - Eight tablet scenes with adjustable interpolation time
 - Direct recall of the L6 hardware scenes A, B and C
+- Switchable Blue, Light Gray and High Contrast Color display skins. The light
+  skin uses grayscale surfaces; High Contrast uses a black base, white labels
+  and bright cyan structure. All retain red mute/record, amber solo/warning and
+  green connection states
 - Explicit state push; connecting never overwrites the mixer automatically
 
 Each stereo-pair send gangs two MIDI parameters: the left channel to AUX 1 and
 the right channel to AUX 2. Moving either displayed send control updates both
 and clears the crossed routes. The L6 still has two mono AUX buses; the app does
-not change its internal audio topology.
+not change its internal audio topology. Disable **Stereo AUX** on Sends / EQ to
+control both mono buses independently. Switching modes does not transmit or
+rewrite send values.
 
 Buttons provide an immediate high-contrast pressed state and request Android's
-virtual-key haptic feedback. Active mutes are red and active solos are yellow.
+virtual-key haptic feedback. Active mutes are red and active solos are amber.
+Select a display skin on Setup; the preference is saved locally and
+changing it sends no MIDI.
 
 ## USB connection
 
@@ -84,6 +95,12 @@ Installation is deliberately separate:
 ```sh
 ./scripts/install.sh
 ```
+
+## User manual
+
+The illustrated, GitHub Pages-ready manual starts at
+[`docs/index.html`](docs/index.html). To publish it, configure Pages to deploy
+the `/docs` directory from the repository's main branch.
 
 ## MIDI scope
 

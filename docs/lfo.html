@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LFO · s3g L6 Controller manual</title>
+    <meta name="description" content="Configure eight LFO slots for Zoom L6 mixer parameters.">
+    <link rel="stylesheet" href="assets/styles.css"><script src="assets/lightbox.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"><a class="brand" href="index.html">s3g L6 Controller <span>manual</span></a><nav class="top-nav" aria-label="Manual chapters"><a href="index.html">Start</a><a href="interface.html">Interface</a><a href="sends-eq.html">Sends + EQ</a><a href="xfade.html">XFade</a><a href="motion.html">Motion</a><a href="lfo.html" aria-current="page">LFO</a><a href="scenes.html">Scenes</a><a href="skins.html">Skins</a><a href="midi.html">MIDI</a><a href="https://github.com/s3g/s3g-l6">GitHub</a></nav></header>
+    <div class="page-shell">
+      <main class="content" id="content">
+        <p class="eyebrow">Chapter 5</p><h1>LFO</h1>
+        <p class="lead">Eight independent modulation slots can target any continuous parameter available in Motion.</p>
+
+        <figure class="screen"><a class="figure-link" href="assets/screenshots/lfo-setup-drawing.svg"><img src="assets/screenshots/lfo-setup-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the LFO Setup page with eight slots, target assignment, waveform, direction, range, rate and depth" decoding="async"></a><figcaption>Slot 1 targets channel 1 Pan in this example. The Motion selection is shown separately so assignment is explicit.</figcaption></figure>
+
+        <h2 id="assign">Assign a target</h2>
+        <ol><li>Open <a href="motion.html">Motion</a>, choose a bank and touch the required item.</li><li>Open LFO Setup and choose one of slots 1–8.</li><li>Compare <strong>Target</strong> with <strong>Motion Selection</strong>.</li><li>Tap <strong>Assign Motion Selection</strong>. That parameter changes to LFO mode.</li></ol>
+
+        <h2 id="shape">Shape and direction</h2>
+        <p>Tap the shape button to cycle Sine, Triangle, Square and Saw. Tap the direction button to cycle:</p>
+        <ul><li><strong>Bipolar</strong> — motion above and below the reference value.</li><li><strong>Positive</strong> — motion above the reference value.</li><li><strong>Negative</strong> — motion below the reference value.</li></ul>
+
+        <h2 id="range">Offset and full range</h2>
+        <p><strong>Offset</strong> uses Depth around, above or below the current base value. <strong>Full Range</strong> maps the waveform directly across 0–127 and bypasses Depth. Full Range is useful for complete sweeps; Offset preserves the hand-set mix position.</p>
+
+        <h2 id="rate-depth">Rate, depth and enable</h2>
+        <p>Rate is logarithmic from 0.02 to 10 Hz. Depth spans 0–127 in Offset mode. Finish assignment and range choices before enabling <strong>LFO On</strong>; enabling restarts that slot’s phase.</p>
+        <div class="callout"><p><strong>Traffic:</strong> fast or square modulation can generate frequent CC changes. Use only the depth and rate required for the audible result.</p></div>
+
+        <nav class="chapter-nav" aria-label="Adjacent chapters"><a href="motion.html" rel="prev">← Motion</a><a href="scenes.html" rel="next">Scenes →</a></nav>
+      </main>
+      <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#assign">Assign a target</a></li><li><a href="#shape">Shape and direction</a></li><li><a href="#range">Offset and full range</a></li><li><a href="#rate-depth">Rate, depth and enable</a></li></ul></nav>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged manual figure"><form method="dialog"><button type="submit" autofocus>Close image</button></form><img alt=""></dialog>
+  </body>
+</html>

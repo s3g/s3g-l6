@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>XFade · s3g L6 Controller manual</title>
+    <meta name="description" content="Assign and perform a two-channel crossfade on the Zoom L6.">
+    <link rel="stylesheet" href="assets/styles.css"><script src="assets/lightbox.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"><a class="brand" href="index.html">s3g L6 Controller <span>manual</span></a><nav class="top-nav" aria-label="Manual chapters"><a href="index.html">Start</a><a href="interface.html">Interface</a><a href="sends-eq.html">Sends + EQ</a><a href="xfade.html" aria-current="page">XFade</a><a href="motion.html">Motion</a><a href="lfo.html">LFO</a><a href="scenes.html">Scenes</a><a href="skins.html">Skins</a><a href="midi.html">MIDI</a><a href="https://github.com/s3g/s3g-l6">GitHub</a></nav></header>
+    <div class="page-shell">
+      <main class="content" id="content">
+        <p class="eyebrow">Chapter 3</p><h1>XFade</h1>
+        <p class="lead">One large gesture controls the mapped level CCs of two selected channels.</p>
+
+        <figure class="screen"><a class="figure-link" href="assets/screenshots/xfade-drawing.svg"><img src="assets/screenshots/xfade-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the Crossfader page with channel A and B assignment, trims and crossfade control" decoding="async"></a><figcaption>The example assigns channel 3 to A and channel 4 to B. Their effective 7-bit levels are shown beneath the crossfader.</figcaption></figure>
+
+        <h2 id="assign">Assign A and B</h2>
+        <p>Tap the A or B channel button to cycle through channels 3–6. A and B cannot select the same channel. The assignment is saved with tablet settings.</p>
+
+        <h2 id="trim">Trim each side</h2>
+        <p>A Trim and B Trim define the maximum level available at each end. Lower a trim when the two sources need different peak levels before performing the fade.</p>
+
+        <h2 id="curve">Choose a curve</h2>
+        <ul><li><strong>Linear</strong> changes the two 7-bit levels directly and oppositely.</li><li><strong>Equal Power</strong> approximates an equal-power transition inside the L6’s mapped 0–127 level domain.</li></ul>
+        <p>The approximation is intended for performance matching, not sample-accurate audio-domain crossfading.</p>
+
+        <h2 id="perform">Perform the crossfade</h2>
+        <p>Drag the large control toward A or B. The value is applied to the two channel levels immediately and the resulting levels remain visible below. Crossfade movement can coexist with automation on other parameters.</p>
+
+        <nav class="chapter-nav" aria-label="Adjacent chapters"><a href="sends-eq.html" rel="prev">← Sends + EQ</a><a href="motion.html" rel="next">Motion →</a></nav>
+      </main>
+      <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#assign">Assign A and B</a></li><li><a href="#trim">Trim each side</a></li><li><a href="#curve">Choose a curve</a></li><li><a href="#perform">Perform the crossfade</a></li></ul></nav>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged manual figure"><form method="dialog"><button type="submit" autofocus>Close image</button></form><img alt=""></dialog>
+  </body>
+</html>

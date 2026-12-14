@@ -137,6 +137,7 @@ final class L6Engine {
     private final int[] motionMode = new int[L6Parameters.COUNT];
 
     private boolean auxLinked;
+    private boolean stereoAuxLinked = true;
     private final int[] auxAmount = new int[L6Parameters.CHANNELS];
     private final int[] auxBalance = new int[L6Parameters.CHANNELS];
 
@@ -487,6 +488,16 @@ final class L6Engine {
         changed();
     }
 
+    boolean stereoAuxLinked() {
+        return stereoAuxLinked;
+    }
+
+    /** Changes only the controller layout; it never rewrites or emits AUX values. */
+    void setStereoAuxLinked(boolean linked) {
+        stereoAuxLinked = linked;
+        changed();
+    }
+
     int auxAmount(int channel) {
         return validChannel(channel) ? auxAmount[channel] : 0;
     }
@@ -513,7 +524,7 @@ final class L6Engine {
      * the paired mono buses carry left and right rather than two mono sums.
      */
     void setStereoAuxAmount(int pair, int value, long now) {
-        if (!validStereoPair(pair)) return;
+        if (!stereoAuxLinked || !validStereoPair(pair)) return;
         value = L6Parameters.clamp(value);
         int leftChannel = pair * 2;
         int rightChannel = leftChannel + 1;
@@ -532,12 +543,12 @@ final class L6Engine {
     }
 
     void beginStereoAuxTouch(int pair, long now) {
-        if (!validStereoPair(pair)) return;
+        if (!stereoAuxLinked || !validStereoPair(pair)) return;
         beginTouch(stereoAuxLeader(pair), now);
     }
 
     void touchStereoAux(int pair, int value, long now) {
-        if (!validStereoPair(pair)) return;
+        if (!stereoAuxLinked || !validStereoPair(pair)) return;
         value = L6Parameters.clamp(value);
         int leftChannel = pair * 2;
         int rightChannel = leftChannel + 1;
@@ -550,7 +561,7 @@ final class L6Engine {
     }
 
     void endStereoAuxTouch(int pair, long now) {
-        if (!validStereoPair(pair)) return;
+        if (!stereoAuxLinked || !validStereoPair(pair)) return;
         endTouch(stereoAuxLeader(pair), now);
     }
 
@@ -690,7 +701,7 @@ final class L6Engine {
             emit(parameter, value, now, false);
             emitted |= previous != effective[parameter];
         }
-        for (int pair = 0; pair < STEREO_AUX_PAIRS; ++pair) {
+        for (int pair = 0; stereoAuxLinked && pair < STEREO_AUX_PAIRS; ++pair) {
             if (!stereoAuxMotionActive(pair)) continue;
             int leader = stereoAuxLeader(pair);
             int follower = L6Parameters.channel(L6Parameters.AUX_2, pair * 2 + 1);
@@ -812,6 +823,7 @@ final class L6Engine {
     }
 
     private boolean stereoAuxMotionActive(int pair) {
+        if (!stereoAuxLinked) return false;
         int leader = stereoAuxLeader(pair);
         AutomationLane lane = automation[leader];
         if (touched[leader]) return true;

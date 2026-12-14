@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Scenes · s3g L6 Controller manual</title>
+    <meta name="description" content="Store tablet mixer scenes, interpolate between them and recall Zoom L6 hardware scenes.">
+    <link rel="stylesheet" href="assets/styles.css"><script src="assets/lightbox.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"><a class="brand" href="index.html">s3g L6 Controller <span>manual</span></a><nav class="top-nav" aria-label="Manual chapters"><a href="index.html">Start</a><a href="interface.html">Interface</a><a href="sends-eq.html">Sends + EQ</a><a href="xfade.html">XFade</a><a href="motion.html">Motion</a><a href="lfo.html">LFO</a><a href="scenes.html" aria-current="page">Scenes</a><a href="skins.html">Skins</a><a href="midi.html">MIDI</a><a href="https://github.com/s3g/s3g-l6">GitHub</a></nav></header>
+    <div class="page-shell">
+      <main class="content" id="content">
+        <p class="eyebrow">Chapter 6</p><h1>Scenes</h1>
+        <p class="lead">Eight tablet snapshots interpolate the known CC state; three separate buttons recall scenes stored by the L6.</p>
+
+        <figure class="screen"><a class="figure-link" href="assets/screenshots/scenes-drawing.svg"><img src="assets/screenshots/scenes-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the Scenes page with eight tablet slots, morph time and Zoom L6 hardware scenes A, B and C" decoding="async"></a><figcaption>Populated tablet slots are highlighted. Morph Time applies only to tablet-scene recall; the hardware scene buttons send Program Change immediately.</figcaption></figure>
+
+        <h2 id="store">Store a tablet scene</h2>
+        <ol><li>Establish the required tablet state.</li><li>Tap <strong>Store Mode</strong>.</li><li>Tap one of the eight slots. An occupied slot is overwritten without changing the L6 again.</li></ol>
+        <p>The scene captures the app’s known base values. Automation recordings and LFO configuration are saved separately as app settings, not inside each scene.</p>
+
+        <h2 id="recall">Recall and interpolate</h2>
+        <p>With Store Mode off, tap a populated slot to recall it. Morph Time ranges from Cut to 10 seconds. A nonzero time sends intermediate 7-bit values until the target state is reached. Recalling a tablet scene stops automation playback before interpolation.</p>
+
+        <h2 id="hardware">L6 hardware scenes</h2>
+        <p>Scene A, B and C send Program Change 0, 1 and 2. The L6 stores and recalls those scenes internally. They are independent from the tablet’s eight CC snapshots and Morph Time.</p>
+
+        <h2 id="safety">Scene safety</h2>
+        <div class="callout"><p><strong>Both types of recall change the live mix.</strong> Confirm the destination and morph time before recall. Simply opening the app or connecting MIDI never recalls a scene.</p></div>
+
+        <nav class="chapter-nav" aria-label="Adjacent chapters"><a href="lfo.html" rel="prev">← LFO</a><a href="skins.html" rel="next">Display Skins →</a></nav>
+      </main>
+      <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#store">Store a tablet scene</a></li><li><a href="#recall">Recall and interpolate</a></li><li><a href="#hardware">L6 hardware scenes</a></li><li><a href="#safety">Scene safety</a></li></ul></nav>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged manual figure"><form method="dialog"><button type="submit" autofocus>Close image</button></form><img alt=""></dialog>
+  </body>
+</html>

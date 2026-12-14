@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sends + EQ · s3g L6 Controller manual</title>
+    <meta name="description" content="Control all six Zoom L6 channel EQs, effects sends and switchable stereo or dual-mono AUX sends from one page.">
+    <link rel="stylesheet" href="assets/styles.css"><script src="assets/lightbox.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"><a class="brand" href="index.html">s3g L6 Controller <span>manual</span></a><nav class="top-nav" aria-label="Manual chapters"><a href="index.html">Start</a><a href="interface.html">Interface</a><a href="sends-eq.html" aria-current="page">Sends + EQ</a><a href="xfade.html">XFade</a><a href="motion.html">Motion</a><a href="lfo.html">LFO</a><a href="scenes.html">Scenes</a><a href="skins.html">Skins</a><a href="midi.html">MIDI</a><a href="https://github.com/s3g/s3g-l6">GitHub</a></nav></header>
+    <div class="page-shell">
+      <main class="content" id="content">
+        <p class="eyebrow">Chapter 2</p><h1>Sends + EQ</h1>
+        <p class="lead">Four tone controls, EFX send and either a paired stereo-send level or two independent mono sends remain visible for every channel.</p>
+
+        <figure class="screen"><a class="figure-link" href="assets/screenshots/sends-eq-drawing.svg"><img src="assets/screenshots/sends-eq-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the Sends and EQ page with varied high, mid, low, AUX and EFX settings across six channels" decoding="async"></a><figcaption>Varied EQ positions make channel differences readable at a glance. The paired AUX values repeat across each left/right strip because either displayed control moves the same stereo pair.</figcaption></figure>
+
+        <h2 id="eq">Four mapped EQ controls</h2>
+        <table><thead><tr><th>Control</th><th>Function</th></tr></thead><tbody><tr><td>HI</td><td>10 kHz shelf level</td></tr><tr><td>MID F</td><td>Mid center frequency from 100 Hz to 8 kHz</td></tr><tr><td>MID</td><td>Mid-band level</td></tr><tr><td>LOW</td><td>100 Hz shelf level</td></tr></tbody></table>
+        <p>Drag horizontally. The formatted value at the right of each control follows local movement and incoming L6 CC feedback.</p>
+
+        <h2 id="stereo-aux">Stereo AUX and dual mono</h2>
+        <p><strong>Stereo AUX</strong> is enabled by default. Its active button appears above the channel strips. Tap it to switch to <strong>Dual Mono</strong>; tap again to restore the linked convention. Switching the layout itself sends no MIDI and does not rewrite the current AUX values.</p>
+        <p>The app gangs two mono L6 buses into three performance pairs:</p>
+        <div class="table-scroll"><table><thead><tr><th>Pair</th><th>Left route</th><th>Right route</th></tr></thead><tbody><tr><td>1/2</td><td>Channel 1 → AUX 1</td><td>Channel 2 → AUX 2</td></tr><tr><td>3/4</td><td>Channel 3 → AUX 1</td><td>Channel 4 → AUX 2</td></tr><tr><td>5/6</td><td>Channel 5 → AUX 1</td><td>Channel 6 → AUX 2</td></tr></tbody></table></div>
+        <p>Moving either displayed send control in a pair writes both intended routes and clears the two crossed routes. This makes left/right performance practical but does not change the L6’s internal two-mono-bus topology.</p>
+        <p>With Stereo AUX disabled, every strip shows separate AUX 1 and AUX 2 controls. All twelve factory send parameters remain independent, and Motion changes to separate six-fader AUX 1 and AUX 2 banks.</p>
+
+        <figure class="screen"><a class="figure-link" href="assets/screenshots/sends-eq-dual-mono-drawing.svg"><img src="assets/screenshots/sends-eq-dual-mono-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the Sends and EQ page in Dual Mono mode with separate AUX 1 and AUX 2 controls for all six channels" loading="lazy" decoding="async"></a><figcaption>Dual Mono exposes both buses on every strip. The unlit Stereo AUX button and status line confirm that no pairing convention is active.</figcaption></figure>
+
+        <h2 id="efx">EFX and compressor</h2>
+        <p>EFX send remains independent for each of the six channels. <strong>FX Type</strong> cycles through mapped effect groups. <strong>Compressor</strong> toggles the mapped master compressor parameter.</p>
+
+        <h2 id="motion-link">Motion link</h2>
+        <p>Automation or LFO movement targeting EQ, EFX or AUX is shown on this page as it plays. Open <a href="motion.html">Motion</a> to arm or route those parameters in banks.</p>
+
+        <nav class="chapter-nav" aria-label="Adjacent chapters"><a href="interface.html" rel="prev">← Interface</a><a href="xfade.html" rel="next">XFade →</a></nav>
+      </main>
+      <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#eq">Four mapped EQ controls</a></li><li><a href="#stereo-aux">Stereo and dual mono</a></li><li><a href="#efx">EFX and compressor</a></li><li><a href="#motion-link">Motion link</a></li></ul></nav>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged manual figure"><form method="dialog"><button type="submit" autofocus>Close image</button></form><img alt=""></dialog>
+  </body>
+</html>

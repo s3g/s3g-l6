@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Interface · s3g L6 Controller manual</title>
+    <meta name="description" content="Navigate the s3g L6 Controller mixer and use level automation, pan, mute and virtual solo.">
+    <link rel="stylesheet" href="assets/styles.css"><script src="assets/lightbox.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"><a class="brand" href="index.html">s3g L6 Controller <span>manual</span></a><nav class="top-nav" aria-label="Manual chapters"><a href="index.html">Start</a><a href="interface.html" aria-current="page">Interface</a><a href="sends-eq.html">Sends + EQ</a><a href="xfade.html">XFade</a><a href="motion.html">Motion</a><a href="lfo.html">LFO</a><a href="scenes.html">Scenes</a><a href="skins.html">Skins</a><a href="midi.html">MIDI</a><a href="https://github.com/s3g/s3g-l6">GitHub</a></nav></header>
+    <div class="page-shell">
+      <main class="content" id="content">
+        <p class="eyebrow">Chapter 1</p><h1>Interface</h1>
+        <p class="lead">Seven pages separate performance controls from deeper setup while keeping connection state visible in the footer.</p>
+
+        <figure class="screen"><a class="figure-link" href="assets/screenshots/mix-drawing.svg"><img src="assets/screenshots/mix-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the Mix page showing six differently positioned level faders and pan controls" decoding="async"></a><figcaption>Mix is the main performance page. The selected page has a pale outline and fill; connection and MIDI-map status remain in the footer.</figcaption></figure>
+
+        <h2 id="navigation">Navigation and status</h2>
+        <p>The top row opens Mix, Sends / EQ, XFade, Motion, LFO Setup, Scenes and Setup. Switching pages does not interrupt automation or LFO playback.</p>
+        <ul class="status-key"><li><span class="status-dot connected"></span>green footer: MIDI input and output open</li><li><span class="status-dot"></span>amber footer: scanning, disconnected or attention required</li><li><span class="status-dot record"></span>red label: mute or automation recording</li></ul>
+        <p>The footer also identifies the factory map, MIDI channel and 7-bit CC resolution.</p>
+
+        <h2 id="levels">Level and multi-touch</h2>
+        <p>Each strip has an independent vertical level fader. The Android pointer ID for every finger is tracked separately, so several levels can move at once. Values received from the L6 animate the faders unless that exact parameter is currently being touched.</p>
+        <p>The app sends only changed values. Moving a fader does not push unrelated parameters.</p>
+
+        <h2 id="automation">Level automation</h2>
+        <ol>
+          <li>Tap <strong>Arm</strong>. The lane waits without recording.</li>
+          <li>Touch the level fader. Its current value becomes the first point and recording begins.</li>
+          <li>Move for the required loop duration, then lift your finger. Playback starts automatically.</li>
+          <li>Tap <strong>Play</strong> to pause or restart the saved loop. Tap <strong>Clr</strong> to remove it.</li>
+        </ol>
+        <p>Recorded movement is visible here, on Motion, and on Sends / EQ when the target is a send or EQ parameter.</p>
+
+        <h2 id="pan-mute-solo">Pan, mute and solo</h2>
+        <p>Pan uses a horizontal control with L, center and R values. Mute sends the channel’s mapped L6 mute CC and turns red while active.</p>
+        <p>Solo is virtual: selecting one or more channels temporarily derives the required mute states across all six channels. Clearing the final solo restores the mute states that existed underneath the solo selection.</p>
+
+        <h2 id="channel-modes">Channel modes</h2>
+        <ul><li>Channels 1 and 2 identify stereo pair 1 with a passive text label, not a button.</li><li>Channels 3 and 4 expose the L6 <strong>Mono ×2</strong> controls.</li><li>Channels 5 and 6 expose the mapped <strong>USB In</strong> controls.</li></ul>
+
+        <h2 id="display-skins">Display skins</h2>
+        <p>Open <strong>Setup</strong> and choose <strong>Blue</strong>, <strong>Light Gray</strong> or <strong>High Contrast</strong> under Display Skin. High Contrast uses a black base, white labels and bright cyan control accents.</p>
+        <p>Important states keep their functional colors in every skin: mute and recording are red, solo and warnings are amber, and a connected MIDI status is green. The selected skin is saved on the tablet. Changing it is visual only and sends no MIDI. See <a href="skins.html">Display Skins</a> for a comparison.</p>
+
+        <nav class="chapter-nav" aria-label="Adjacent chapters"><a href="index.html" rel="prev">← Start</a><a href="sends-eq.html" rel="next">Sends + EQ →</a></nav>
+      </main>
+      <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#navigation">Navigation and status</a></li><li><a href="#levels">Level and multi-touch</a></li><li><a href="#automation">Level automation</a></li><li><a href="#pan-mute-solo">Pan, mute and solo</a></li><li><a href="#channel-modes">Channel modes</a></li><li><a href="#display-skins">Display skins</a></li></ul></nav>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged manual figure"><form method="dialog"><button type="submit" autofocus>Close image</button></form><img alt=""></dialog>
+  </body>
+</html>

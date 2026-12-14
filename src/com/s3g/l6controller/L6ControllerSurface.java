@@ -19,6 +19,8 @@ import java.util.Locale;
 final class L6ControllerSurface extends View {
     private static final float DESIGN_WIDTH = 1280f;
     private static final float DESIGN_HEIGHT = 800f;
+    private static final float PANEL_TITLE_HEIGHT = 30f;
+    private static final float PANEL_CONTENT_GAP = 12f;
 
     private static final int PAGE_MIX = 0;
     private static final int PAGE_SENDS_EQ = 1;
@@ -30,9 +32,13 @@ final class L6ControllerSurface extends View {
     private static final String[] PAGE_NAMES = {
             "MIX", "SENDS / EQ", "XFADE", "MOTION", "LFO SETUP", "SCENES", "SETUP"
     };
-    private static final String[] MOTION_BANK_NAMES = {
+    private static final String[] MOTION_STEREO_BANK_NAMES = {
             "LEVEL", "PAN", "EQ HIGH", "EQ MID", "EQ LOW", "MID FREQ",
             "ST AUX", "EFX"
+    };
+    private static final String[] MOTION_MONO_BANK_NAMES = {
+            "LEVEL", "PAN", "EQ HIGH", "EQ MID", "EQ LOW", "MID FREQ",
+            "AUX 1", "AUX 2", "EFX"
     };
 
     private static final int HIT_PARAMETER_H = 1;
@@ -53,7 +59,7 @@ final class L6ControllerSurface extends View {
     private static final int ACTION_PAGE = 100;
     private static final int ACTION_TOGGLE_PARAMETER = 200;
     private static final int ACTION_EQ_CHANNEL = 300;
-    private static final int ACTION_AUX_LINK = 400;
+    private static final int ACTION_STEREO_AUX_LINK = 400;
     private static final int ACTION_EFX_TYPE = 401;
     private static final int ACTION_COMPRESSOR = 402;
     private static final int ACTION_CROSS_A = 410;
@@ -78,6 +84,9 @@ final class L6ControllerSurface extends View {
     private static final int ACTION_CHANNEL_UP = 481;
     private static final int ACTION_PUSH = 482;
     private static final int ACTION_RESCAN = 483;
+    private static final int ACTION_SKIN_BLUE = 484;
+    private static final int ACTION_SKIN_LIGHT_GRAY = 485;
+    private static final int ACTION_SKIN_HIGH_CONTRAST = 486;
     private static final int ACTION_LEVEL_AUTOMATION_ARM = 500;
     private static final int ACTION_LEVEL_AUTOMATION_PLAY = 510;
     private static final int ACTION_LEVEL_AUTOMATION_CLEAR = 520;
@@ -90,18 +99,22 @@ final class L6ControllerSurface extends View {
     private static final int ACTION_MOTION_AUTOMATION_PLAY = 610;
     private static final int ACTION_MOTION_AUTOMATION_CLEAR = 620;
 
-    private static final int BACKGROUND = Color.rgb(10, 11, 13);
-    private static final int PANEL = Color.rgb(25, 27, 30);
-    private static final int HEADER = Color.rgb(18, 20, 23);
-    private static final int TRACK = Color.rgb(45, 48, 53);
-    private static final int BORDER = Color.rgb(83, 87, 93);
-    private static final int LABEL = Color.rgb(168, 168, 168);
-    private static final int VALUE = Color.rgb(146, 146, 146);
-    private static final int TITLE = Color.rgb(200, 200, 200);
-    private static final int ACCENT = Color.rgb(139, 176, 190);
-    private static final int CONNECTED = Color.rgb(102, 205, 155);
-    private static final int WARNING = Color.rgb(214, 166, 92);
-    private static final int RECORD = Color.rgb(207, 92, 83);
+    private int BACKGROUND;
+    private int PANEL;
+    private int HEADER;
+    private int CONTROL_BACKGROUND;
+    private int TRACK;
+    private int BORDER;
+    private int LABEL;
+    private int VALUE;
+    private int TITLE;
+    private int ACCENT;
+    private int CONNECTED;
+    private int WARNING;
+    private int RECORD;
+    private int BUTTON_ACTIVE_FILL;
+    private int MUTE_ACTIVE_FILL;
+    private int SOLO_ACTIVE_FILL;
 
     private static final class Hit {
         final RectF bounds;
@@ -130,6 +143,7 @@ final class L6ControllerSurface extends View {
         super(activity);
         this.activity = activity;
         this.engine = engine;
+        applySkin(activity.settings().skin);
         paint.setTypeface(typeface);
         setBackgroundColor(BACKGROUND);
         setFocusable(true);
@@ -305,10 +319,10 @@ final class L6ControllerSurface extends View {
             float center = x + width * .5f;
             coloredButton(canvas, new RectF(x + 10, 627, center - 4, 675), "MUTE",
                     engine.value(mute) >= 64, ACTION_TOGGLE_PARAMETER + mute,
-                    Color.rgb(105, 42, 40), RECORD);
+                    MUTE_ACTIVE_FILL, RECORD);
             coloredButton(canvas, new RectF(center + 4, 627, x + width - 10, 675), "SOLO",
                     engine.soloed(channel), ACTION_SOLO + channel,
-                    Color.rgb(99, 79, 39), WARNING);
+                    SOLO_ACTIVE_FILL, WARNING);
             if (channel == 2 || channel == 3) {
                 int parameter = channel == 2 ? L6Parameters.MONO_CH_3 : L6Parameters.MONO_CH_4;
                 button(canvas, new RectF(x + 10, 687, x + width - 10, 735), "MONO ×2",
@@ -318,10 +332,8 @@ final class L6ControllerSurface extends View {
                 button(canvas, new RectF(x + 10, 687, x + width - 10, 735), "USB IN",
                         engine.value(parameter) >= 64, ACTION_TOGGLE_PARAMETER + parameter);
             } else {
-                fill(canvas, new RectF(x + 10, 687, x + width - 10, 735), HEADER);
-                stroke(canvas, new RectF(x + 10, 687, x + width - 10, 735), BORDER, 1);
                 text(canvas, "STEREO PAIR " + (pair + 1), x + width * .5f, 716,
-                        11, VALUE, Paint.Align.CENTER);
+                        10, LABEL, Paint.Align.CENTER);
             }
         }
     }
@@ -333,8 +345,13 @@ final class L6ControllerSurface extends View {
                 false, ACTION_EFX_TYPE);
         button(canvas, new RectF(276, 94, 518, 148), "COMPRESSOR",
                 engine.value(L6Parameters.COMPRESSOR) >= 64, ACTION_COMPRESSOR);
-        text(canvas, "STEREO SEND: ODD CHANNEL → AUX 1  /  EVEN CHANNEL → AUX 2",
-                542, 126, 11, WARNING, Paint.Align.LEFT);
+        button(canvas, new RectF(534, 94, 742, 148), "STEREO AUX",
+                engine.stereoAuxLinked(), ACTION_STEREO_AUX_LINK);
+        text(canvas, engine.stereoAuxLinked()
+                        ? "PAIRED: ODD → AUX 1  /  EVEN → AUX 2"
+                        : "DUAL MONO: AUX 1 + AUX 2 INDEPENDENT",
+                760, 126, 10, engine.stereoAuxLinked() ? WARNING : VALUE,
+                Paint.Align.LEFT);
 
         float left = 18;
         float gap = 12;
@@ -344,44 +361,64 @@ final class L6ControllerSurface extends View {
             int pair = channel / 2;
             String side = channel % 2 == 0 ? "L → AUX 1" : "R → AUX 2";
             RectF outer = new RectF(x, 160, x + width, 744);
-            panel(canvas, outer, "CH " + (channel + 1) + "  /  PAIR " + (pair + 1));
+            panel(canvas, outer, engine.stereoAuxLinked()
+                    ? "CH " + (channel + 1) + "  /  PAIR " + (pair + 1)
+                    : "CH " + (channel + 1) + "  /  DUAL MONO");
 
             int[] eqGroups = {L6Parameters.EQ_HIGH, L6Parameters.EQ_MID_FREQUENCY,
                     L6Parameters.EQ_MID, L6Parameters.EQ_LOW};
             String[] eqLabels = {"HI", "MID F", "MID", "LOW"};
             for (int row = 0; row < eqGroups.length; ++row) {
                 int parameter = L6Parameters.channel(eqGroups[row], channel);
-                float y = 201 + row * 50;
+                float y = outer.top + PANEL_TITLE_HEIGHT + PANEL_CONTENT_GAP + row * 50;
                 text(canvas, eqLabels[row], x + 10, y + 27, 10, LABEL, Paint.Align.LEFT);
                 horizontalSlider(canvas, new RectF(x + 49, y, x + width - 10, y + 42),
                         parameter, engine.value(parameter),
                         L6Parameters.formatValue(parameter, engine.value(parameter)));
             }
 
-            text(canvas, "ST " + (pair * 2 + 1) + "/" + (pair * 2 + 2) + "  " + side,
-                    x + 10, 421, 9, WARNING, Paint.Align.LEFT);
-            macroHorizontal(canvas, new RectF(x + 10, 429, x + width - 10, 483),
-                    engine.stereoAuxMotionValue(pair), HIT_STEREO_AUX, pair);
-
             int efx = L6Parameters.channel(L6Parameters.EFX_SEND, channel);
-            text(canvas, "EFX SEND", x + 10, 513, 10, LABEL, Paint.Align.LEFT);
-            horizontalSlider(canvas, new RectF(x + 10, 521, x + width - 10, 575),
-                    efx, engine.value(efx), L6Parameters.formatValue(efx, engine.value(efx)));
-
-            text(canvas, "LINKED SEND CONTROL", x + width * .5f, 626,
-                    10, VALUE, Paint.Align.CENTER);
-            text(canvas, side, x + width * .5f, 652,
-                    11, WARNING, Paint.Align.CENTER);
+            if (engine.stereoAuxLinked()) {
+                text(canvas, "ST " + (pair * 2 + 1) + "/" + (pair * 2 + 2) + "  " + side,
+                        x + 10, 421, 9, WARNING, Paint.Align.LEFT);
+                macroHorizontal(canvas, new RectF(x + 10, 429, x + width - 10, 483),
+                        engine.stereoAuxMotionValue(pair), HIT_STEREO_AUX, pair);
+                text(canvas, "EFX SEND", x + 10, 513, 10, LABEL, Paint.Align.LEFT);
+                horizontalSlider(canvas, new RectF(x + 10, 521, x + width - 10, 575),
+                        efx, engine.value(efx),
+                        L6Parameters.formatValue(efx, engine.value(efx)));
+                text(canvas, "LINKED SEND CONTROL", x + width * .5f, 626,
+                        10, VALUE, Paint.Align.CENTER);
+                text(canvas, side, x + width * .5f, 652,
+                        11, WARNING, Paint.Align.CENTER);
+            } else {
+                int aux1 = L6Parameters.channel(L6Parameters.AUX_1, channel);
+                int aux2 = L6Parameters.channel(L6Parameters.AUX_2, channel);
+                text(canvas, "AUX 1", x + 10, 421, 9, LABEL, Paint.Align.LEFT);
+                horizontalSlider(canvas, new RectF(x + 10, 429, x + width - 10, 469),
+                        aux1, engine.value(aux1),
+                        L6Parameters.formatValue(aux1, engine.value(aux1)));
+                text(canvas, "AUX 2", x + 10, 493, 9, LABEL, Paint.Align.LEFT);
+                horizontalSlider(canvas, new RectF(x + 10, 501, x + width - 10, 541),
+                        aux2, engine.value(aux2),
+                        L6Parameters.formatValue(aux2, engine.value(aux2)));
+                text(canvas, "EFX SEND", x + 10, 565, 9, LABEL, Paint.Align.LEFT);
+                horizontalSlider(canvas, new RectF(x + 10, 573, x + width - 10, 613),
+                        efx, engine.value(efx),
+                        L6Parameters.formatValue(efx, engine.value(efx)));
+                text(canvas, "INDEPENDENT AUX 1 + AUX 2", x + width * .5f, 652,
+                        9, VALUE, Paint.Align.CENTER);
+            }
         }
     }
 
     private void drawSends(Canvas canvas) {
-        button(canvas, new RectF(18, 72, 194, 106), "AUX 1/2 LINK",
-                engine.auxLinked(), ACTION_AUX_LINK);
-        text(canvas, engine.auxLinked()
-                        ? "PAIRED CONTROL OF TWO MONO BUSES  /  BALANCE ATTENUATES ONE SIDE"
+        button(canvas, new RectF(18, 72, 194, 106), "STEREO AUX",
+                engine.stereoAuxLinked(), ACTION_STEREO_AUX_LINK);
+        text(canvas, engine.stereoAuxLinked()
+                        ? "PAIRED CONTROL OF TWO MONO BUSES"
                         : "INDEPENDENT AUX 1 AND AUX 2 SENDS",
-                210, 94, 11, engine.auxLinked() ? WARNING : VALUE, Paint.Align.LEFT);
+                210, 94, 11, engine.stereoAuxLinked() ? WARNING : VALUE, Paint.Align.LEFT);
         button(canvas, new RectF(864, 72, 1054, 106),
                 "EFX  " + L6Parameters.formatValue(L6Parameters.EFX_TYPE,
                         engine.value(L6Parameters.EFX_TYPE)),
@@ -448,11 +485,14 @@ final class L6ControllerSurface extends View {
     private void drawCrossfade(Canvas canvas) {
         RectF outer = new RectF(18, 94, 1262, 744);
         panel(canvas, outer, "CHANNEL CROSSFADER");
-        button(canvas, new RectF(54, 124, 268, 168), "A  /  CH " + (engine.crossfadeA() + 1),
+        float selectionTop = outer.top + PANEL_TITLE_HEIGHT + PANEL_CONTENT_GAP;
+        button(canvas, new RectF(54, selectionTop, 268, selectionTop + 44),
+                "A  /  CH " + (engine.crossfadeA() + 1),
                 true, ACTION_CROSS_A);
-        button(canvas, new RectF(1012, 124, 1226, 168), "B  /  CH " + (engine.crossfadeB() + 1),
+        button(canvas, new RectF(1012, selectionTop, 1226, selectionTop + 44),
+                "B  /  CH " + (engine.crossfadeB() + 1),
                 true, ACTION_CROSS_B);
-        button(canvas, new RectF(515, 124, 765, 168),
+        button(canvas, new RectF(515, selectionTop, 765, selectionTop + 44),
                 engine.crossfadeCurve() == L6Engine.CROSSFADE_LINEAR ? "LINEAR" : "EQUAL POWER*",
                 false, ACTION_CROSS_CURVE);
 
@@ -480,31 +520,32 @@ final class L6ControllerSurface extends View {
 
     private void drawMotion(Canvas canvas) {
         int target = activity.settings().motionTarget;
-        int bank = L6Parameters.motionBankForParameter(target);
+        int bank = motionBankForParameter(target);
         if (bank < 0) bank = 0;
+        String[] bankNames = motionBankNames();
 
         RectF bankPanel = new RectF(18, 94, 1262, 174);
         panel(canvas, bankPanel, "MOTION TARGET BANK");
         float bankLeft = 36;
         float bankGap = 8;
-        float bankWidth = (1208 - bankGap * (MOTION_BANK_NAMES.length - 1))
-                / MOTION_BANK_NAMES.length;
-        for (int index = 0; index < MOTION_BANK_NAMES.length; ++index) {
+        float bankWidth = (1208 - bankGap * (bankNames.length - 1)) / bankNames.length;
+        for (int index = 0; index < bankNames.length; ++index) {
             float x = bankLeft + index * (bankWidth + bankGap);
-            button(canvas, new RectF(x, 128, x + bankWidth, 164),
-                    MOTION_BANK_NAMES[index], bank == index, ACTION_MOTION_BANK + index);
+            float buttonTop = bankPanel.top + PANEL_TITLE_HEIGHT + PANEL_CONTENT_GAP;
+            button(canvas, new RectF(x, buttonTop, x + bankWidth, buttonTop + 36),
+                    bankNames[index], bank == index, ACTION_MOTION_BANK + index);
         }
 
         float itemLeft = 18;
         float itemGap = 12;
-        int itemCount = L6Parameters.motionBankItemCount(bank);
-        boolean stereoAuxBank = L6Parameters.MOTION_BANK_GROUPS[bank]
+        int itemCount = motionBankItemCount(bank);
+        boolean stereoAuxBank = motionBankGroup(bank)
                 == L6Parameters.MOTION_STEREO_AUX_GROUP;
         float itemWidth = (1244 - itemGap * (itemCount - 1)) / itemCount;
-        int selectedItem = L6Parameters.motionBankItemForParameter(target);
+        int selectedItem = motionBankItemForParameter(target);
         for (int item = 0; item < itemCount; ++item) {
             float x = itemLeft + item * (itemWidth + itemGap);
-            int parameter = L6Parameters.motionBankParameter(bank, item);
+            int parameter = motionBankParameter(bank, item);
             int automationState = engine.automationState(parameter);
             RectF outer = new RectF(x, 184, x + itemWidth, 744);
             String itemName = stereoAuxBank
@@ -512,7 +553,8 @@ final class L6ControllerSurface extends View {
                     : "CH " + (item + 1);
             panel(canvas, outer, itemName + "  /  " + automationShort(automationState));
             if (item == selectedItem) stroke(canvas, outer, ACCENT, 3);
-            RectF fader = new RectF(x + (stereoAuxBank ? 90 : 35), 222,
+            float faderTop = outer.top + PANEL_TITLE_HEIGHT + PANEL_CONTENT_GAP;
+            RectF fader = new RectF(x + (stereoAuxBank ? 90 : 35), faderTop,
                     x + itemWidth - (stereoAuxBank ? 90 : 35), 500);
             if (stereoAuxBank) {
                 int value = engine.stereoAuxMotionValue(item);
@@ -525,7 +567,7 @@ final class L6ControllerSurface extends View {
             boolean lfoItem = engine.motionMode(parameter) == L6Engine.MOTION_LFO;
             coloredButton(canvas, new RectF(x + 10, 512, x + itemWidth - 10, 554),
                     lfoItem ? "LFO" : "TOUCH", true, ACTION_MOTION_MODE + item,
-                    lfoItem ? Color.rgb(99, 79, 39) : Color.rgb(61, 75, 82),
+                    lfoItem ? SOLO_ACTIVE_FILL : BUTTON_ACTIVE_FILL,
                     lfoItem ? WARNING : ACCENT);
 
             float automationButtonWidth = (itemWidth - 28) / 3f;
@@ -562,7 +604,8 @@ final class L6ControllerSurface extends View {
         float slotWidth = (1184 - slotGap * 7) / 8f;
         for (int index = 0; index < L6Engine.LFO_SLOTS; ++index) {
             float x = slotLeft + index * (slotWidth + slotGap);
-            button(canvas, new RectF(x, 132, x + slotWidth, 180),
+            float buttonTop = outer.top + PANEL_TITLE_HEIGHT + PANEL_CONTENT_GAP;
+            button(canvas, new RectF(x, buttonTop, x + slotWidth, buttonTop + 48),
                     Integer.toString(index + 1), slot == index, ACTION_LFO_SLOT + index);
         }
         text(canvas, "SLOT " + (slot + 1) + "  /  TARGET  "
@@ -606,10 +649,12 @@ final class L6ControllerSurface extends View {
     private void drawScenes(Canvas canvas) {
         RectF outer = new RectF(18, 94, 1262, 744);
         panel(canvas, outer, "TABLET SCENES AND INTERPOLATION");
-        button(canvas, new RectF(48, 122, 224, 164), "STORE MODE", sceneStoreMode,
+        float firstControlTop = outer.top + PANEL_TITLE_HEIGHT + PANEL_CONTENT_GAP;
+        button(canvas, new RectF(48, firstControlTop, 224, firstControlTop + 44),
+                "STORE MODE", sceneStoreMode,
                 ACTION_STORE_MODE);
         text(canvas, sceneStoreMode ? "SELECT A SLOT TO OVERWRITE" : "SELECT A SLOT TO RECALL",
-                246, 149, 12, sceneStoreMode ? WARNING : VALUE, Paint.Align.LEFT);
+                246, 164, 12, sceneStoreMode ? WARNING : VALUE, Paint.Align.LEFT);
 
         for (int slot = 0; slot < 8; ++slot) {
             int column = slot % 4;
@@ -663,6 +708,17 @@ final class L6ControllerSurface extends View {
         text(canvas, "PAN 73–78  /  LEVEL 83–88  /  MUTE 93–104", 48, 596, 11, VALUE, Paint.Align.LEFT);
         text(canvas, "MONO 109–110  /  USB 113–114  /  GLOBAL 117 + 119",
                 48, 624, 11, VALUE, Paint.Align.LEFT);
+
+        text(canvas, "DISPLAY SKIN", 48, 666, 12, LABEL, Paint.Align.LEFT);
+        button(canvas, new RectF(48, 680, 210, 728), "BLUE",
+                activity.settings().skin == L6StateStore.Settings.SKIN_BLUE,
+                ACTION_SKIN_BLUE);
+        button(canvas, new RectF(224, 680, 422, 728), "LIGHT GRAY",
+                activity.settings().skin == L6StateStore.Settings.SKIN_LIGHT_GRAY,
+                ACTION_SKIN_LIGHT_GRAY);
+        button(canvas, new RectF(436, 680, 600, 728), "HIGH CONTRAST",
+                activity.settings().skin == L6StateStore.Settings.SKIN_HIGH_CONTRAST,
+                ACTION_SKIN_HIGH_CONTRAST);
 
         text(canvas, "CONNECTING NEVER PUSHES STORED VALUES.",
                 672, 146, 13, CONNECTED, Paint.Align.LEFT);
@@ -787,19 +843,18 @@ final class L6ControllerSurface extends View {
             return;
         }
         if (action >= ACTION_MOTION_BANK
-                && action < ACTION_MOTION_BANK + MOTION_BANK_NAMES.length) {
+                && action < ACTION_MOTION_BANK + motionBankNames().length) {
             int bank = action - ACTION_MOTION_BANK;
             int channel = L6Parameters.channelOf(activity.settings().motionTarget);
-            int item = L6Parameters.MOTION_BANK_GROUPS[bank]
+            int item = motionBankGroup(bank)
                     == L6Parameters.MOTION_STEREO_AUX_GROUP ? channel / 2 : channel;
-            selectMotionTarget(L6Parameters.motionBankParameter(bank, item));
+            selectMotionTarget(motionBankParameter(bank, item));
             return;
         }
         if (action >= ACTION_MOTION_CHANNEL && action < ACTION_MOTION_CHANNEL + 6) {
-            int bank = L6Parameters.motionBankForParameter(activity.settings().motionTarget);
+            int bank = motionBankForParameter(activity.settings().motionTarget);
             if (bank < 0) bank = 0;
-            int parameter = L6Parameters.motionBankParameter(
-                    bank, action - ACTION_MOTION_CHANNEL);
+            int parameter = motionBankParameter(bank, action - ACTION_MOTION_CHANNEL);
             activity.settings().motionTarget = parameter;
             if (engine.motionMode(parameter) == L6Engine.MOTION_LFO) {
                 for (int index = 0; index < L6Engine.LFO_SLOTS; ++index) {
@@ -812,9 +867,9 @@ final class L6ControllerSurface extends View {
             return;
         }
         if (action >= ACTION_MOTION_MODE && action < ACTION_MOTION_MODE + 6) {
-            int bank = L6Parameters.motionBankForParameter(activity.settings().motionTarget);
+            int bank = motionBankForParameter(activity.settings().motionTarget);
             if (bank < 0) bank = 0;
-            int parameter = L6Parameters.motionBankParameter(bank, action - ACTION_MOTION_MODE);
+            int parameter = motionBankParameter(bank, action - ACTION_MOTION_MODE);
             selectMotionTarget(parameter);
             int mode = engine.motionMode(parameter) == L6Engine.MOTION_TOUCH
                     ? L6Engine.MOTION_LFO : L6Engine.MOTION_TOUCH;
@@ -827,36 +882,44 @@ final class L6ControllerSurface extends View {
         }
         if (action >= ACTION_MOTION_AUTOMATION_ARM
                 && action < ACTION_MOTION_AUTOMATION_ARM + 6) {
-            int bank = L6Parameters.motionBankForParameter(activity.settings().motionTarget);
+            int bank = motionBankForParameter(activity.settings().motionTarget);
             if (bank < 0) bank = 0;
-            int parameter = L6Parameters.motionBankParameter(
-                    bank, action - ACTION_MOTION_AUTOMATION_ARM);
+            int parameter = motionBankParameter(bank, action - ACTION_MOTION_AUTOMATION_ARM);
             selectMotionTarget(parameter);
             engine.armAutomation(parameter);
             return;
         }
         if (action >= ACTION_MOTION_AUTOMATION_PLAY
                 && action < ACTION_MOTION_AUTOMATION_PLAY + 6) {
-            int bank = L6Parameters.motionBankForParameter(activity.settings().motionTarget);
+            int bank = motionBankForParameter(activity.settings().motionTarget);
             if (bank < 0) bank = 0;
-            int parameter = L6Parameters.motionBankParameter(
-                    bank, action - ACTION_MOTION_AUTOMATION_PLAY);
+            int parameter = motionBankParameter(bank, action - ACTION_MOTION_AUTOMATION_PLAY);
             selectMotionTarget(parameter);
             engine.toggleAutomationPlayback(parameter, now);
             return;
         }
         if (action >= ACTION_MOTION_AUTOMATION_CLEAR
                 && action < ACTION_MOTION_AUTOMATION_CLEAR + 6) {
-            int bank = L6Parameters.motionBankForParameter(activity.settings().motionTarget);
+            int bank = motionBankForParameter(activity.settings().motionTarget);
             if (bank < 0) bank = 0;
-            int parameter = L6Parameters.motionBankParameter(
-                    bank, action - ACTION_MOTION_AUTOMATION_CLEAR);
+            int parameter = motionBankParameter(bank, action - ACTION_MOTION_AUTOMATION_CLEAR);
             selectMotionTarget(parameter);
             engine.clearAutomation(parameter);
             return;
         }
-        if (action == ACTION_AUX_LINK) {
-            engine.setAuxLinked(!engine.auxLinked());
+        if (action == ACTION_STEREO_AUX_LINK) {
+            boolean linked = !engine.stereoAuxLinked();
+            engine.setStereoAuxLinked(linked);
+            if (linked) {
+                int target = activity.settings().motionTarget;
+                int group = L6Parameters.groupOf(target);
+                if (group == L6Parameters.AUX_1 || group == L6Parameters.AUX_2) {
+                    int leader = (L6Parameters.channelOf(target) / 2) * 2;
+                    activity.settings().motionTarget = L6Parameters.channel(
+                            L6Parameters.AUX_1, leader);
+                }
+            }
+            activity.saveNow();
             return;
         }
         if (action == ACTION_EFX_TYPE) {
@@ -953,22 +1016,93 @@ final class L6ControllerSurface extends View {
                 engine.pushState(now);
                 activity.message("Tablet state sent to L6");
             }
+        } else if (action == ACTION_SKIN_BLUE || action == ACTION_SKIN_LIGHT_GRAY
+                || action == ACTION_SKIN_HIGH_CONTRAST) {
+            if (action == ACTION_SKIN_LIGHT_GRAY) {
+                activity.settings().skin = L6StateStore.Settings.SKIN_LIGHT_GRAY;
+            } else if (action == ACTION_SKIN_HIGH_CONTRAST) {
+                activity.settings().skin = L6StateStore.Settings.SKIN_HIGH_CONTRAST;
+            } else {
+                activity.settings().skin = L6StateStore.Settings.SKIN_BLUE;
+            }
+            applySkin(activity.settings().skin);
+            setBackgroundColor(BACKGROUND);
+            activity.saveNow();
+            invalidate();
         } else if (action == ACTION_RESCAN) {
             activity.rescanMidi();
         }
     }
 
+    private void applySkin(int skin) {
+        if (skin == L6StateStore.Settings.SKIN_HIGH_CONTRAST) {
+            BACKGROUND = Color.rgb(0, 0, 0);
+            PANEL = Color.rgb(7, 9, 12);
+            HEADER = Color.rgb(15, 18, 23);
+            CONTROL_BACKGROUND = Color.rgb(0, 0, 0);
+            TRACK = Color.rgb(76, 84, 94);
+            BORDER = Color.rgb(214, 224, 232);
+            LABEL = Color.rgb(245, 247, 249);
+            VALUE = Color.rgb(151, 235, 255);
+            TITLE = Color.rgb(255, 255, 255);
+            ACCENT = Color.rgb(0, 229, 255);
+            CONNECTED = Color.rgb(55, 255, 127);
+            WARNING = Color.rgb(255, 204, 0);
+            RECORD = Color.rgb(255, 59, 48);
+            BUTTON_ACTIVE_FILL = Color.rgb(0, 72, 84);
+            MUTE_ACTIVE_FILL = Color.rgb(116, 13, 20);
+            SOLO_ACTIVE_FILL = Color.rgb(112, 86, 0);
+            return;
+        }
+        if (skin == L6StateStore.Settings.SKIN_LIGHT_GRAY) {
+            BACKGROUND = Color.rgb(218, 219, 216);
+            PANEL = Color.rgb(247, 247, 243);
+            HEADER = Color.rgb(232, 232, 228);
+            CONTROL_BACKGROUND = Color.rgb(252, 252, 249);
+            TRACK = Color.rgb(195, 196, 192);
+            BORDER = Color.rgb(100, 101, 99);
+            LABEL = Color.rgb(65, 65, 63);
+            VALUE = Color.rgb(82, 82, 80);
+            TITLE = Color.rgb(28, 28, 27);
+            ACCENT = Color.rgb(105, 106, 104);
+            CONNECTED = Color.rgb(38, 135, 88);
+            WARNING = Color.rgb(178, 115, 30);
+            RECORD = Color.rgb(190, 50, 45);
+            BUTTON_ACTIVE_FILL = Color.rgb(196, 197, 193);
+            MUTE_ACTIVE_FILL = Color.rgb(239, 195, 192);
+            SOLO_ACTIVE_FILL = Color.rgb(238, 215, 169);
+            return;
+        }
+        BACKGROUND = Color.rgb(10, 11, 13);
+        PANEL = Color.rgb(25, 27, 30);
+        HEADER = Color.rgb(18, 20, 23);
+        CONTROL_BACKGROUND = Color.rgb(20, 22, 25);
+        TRACK = Color.rgb(45, 48, 53);
+        BORDER = Color.rgb(83, 87, 93);
+        LABEL = Color.rgb(168, 168, 168);
+        VALUE = Color.rgb(146, 146, 146);
+        TITLE = Color.rgb(200, 200, 200);
+        ACCENT = Color.rgb(139, 176, 190);
+        CONNECTED = Color.rgb(102, 205, 155);
+        WARNING = Color.rgb(214, 166, 92);
+        RECORD = Color.rgb(207, 92, 83);
+        BUTTON_ACTIVE_FILL = Color.rgb(61, 75, 82);
+        MUTE_ACTIVE_FILL = Color.rgb(105, 42, 40);
+        SOLO_ACTIVE_FILL = Color.rgb(99, 79, 39);
+    }
+
     private void panel(Canvas canvas, RectF rect, String title) {
         fill(canvas, rect, PANEL);
         stroke(canvas, rect, BORDER, 1);
-        fill(canvas, new RectF(rect.left, rect.top, rect.right, rect.top + 30), HEADER);
+        fill(canvas, new RectF(rect.left, rect.top, rect.right,
+                rect.top + PANEL_TITLE_HEIGHT), HEADER);
         fill(canvas, new RectF(rect.left, rect.top, rect.right, rect.top + 2), ACCENT);
         text(canvas, title, rect.left + 9, rect.top + 21, 11, LABEL, Paint.Align.LEFT);
     }
 
     private void button(Canvas canvas, RectF rect, String label, boolean activeState, int action) {
         coloredButton(canvas, rect, label, activeState, action,
-                Color.rgb(61, 75, 82), ACCENT);
+                BUTTON_ACTIVE_FILL, ACCENT);
     }
 
     private void coloredButton(Canvas canvas, RectF rect, String label, boolean activeState,
@@ -1022,7 +1156,7 @@ final class L6ControllerSurface extends View {
     }
 
     private void drawHorizontalTrack(Canvas canvas, RectF rect, float normalized, String display) {
-        fill(canvas, rect, Color.rgb(20, 22, 25));
+        fill(canvas, rect, CONTROL_BACKGROUND);
         stroke(canvas, rect, BORDER, 1);
         float centerY = rect.centerY();
         fill(canvas, new RectF(rect.left + 10, centerY - 2, rect.right - 10, centerY + 2), TRACK);
@@ -1033,7 +1167,7 @@ final class L6ControllerSurface extends View {
     }
 
     private void drawVerticalTrack(Canvas canvas, RectF rect, float normalized, String display) {
-        fill(canvas, rect, Color.rgb(20, 22, 25));
+        fill(canvas, rect, CONTROL_BACKGROUND);
         stroke(canvas, rect, BORDER, 1);
         float centerX = rect.centerX();
         fill(canvas, new RectF(centerX - 2, rect.top + 10, centerX + 2, rect.bottom - 10), TRACK);
@@ -1069,6 +1203,30 @@ final class L6ControllerSurface extends View {
             if (hit.kind == HIT_BUTTON && hit.argument == action) return true;
         }
         return false;
+    }
+
+    private String[] motionBankNames() {
+        return engine.stereoAuxLinked() ? MOTION_STEREO_BANK_NAMES : MOTION_MONO_BANK_NAMES;
+    }
+
+    private int motionBankForParameter(int parameter) {
+        return L6Parameters.motionBankForParameter(parameter, engine.stereoAuxLinked());
+    }
+
+    private int motionBankItemCount(int bank) {
+        return L6Parameters.motionBankItemCount(bank, engine.stereoAuxLinked());
+    }
+
+    private int motionBankItemForParameter(int parameter) {
+        return L6Parameters.motionBankItemForParameter(parameter, engine.stereoAuxLinked());
+    }
+
+    private int motionBankParameter(int bank, int item) {
+        return L6Parameters.motionBankParameter(bank, item, engine.stereoAuxLinked());
+    }
+
+    private int motionBankGroup(int bank) {
+        return L6Parameters.motionBankGroups(engine.stereoAuxLinked())[bank];
     }
 
     private void selectMotionTarget(int parameter) {

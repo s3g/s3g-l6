@@ -27,6 +27,7 @@ public final class L6CoreTest {
         testMotionBanks();
         testAuxLink();
         testStereoAuxPairs();
+        testStereoAuxToggle();
         testStereoAuxMotion();
         testVirtualSolo();
         testCrossfade();
@@ -101,6 +102,30 @@ public final class L6CoreTest {
                             && L6Parameters.motionBankItemForParameter(aux2) == channel / 2,
                     "both mono AUX routes resolve to their stereo channel pair");
         }
+
+        parameters.clear();
+        check(L6Parameters.MOTION_MONO_AUX_BANK_GROUPS.length == 9,
+                "dual-mono motion exposes separate AUX 1 and AUX 2 banks");
+        for (int bank = 0; bank < L6Parameters.MOTION_MONO_AUX_BANK_GROUPS.length; ++bank) {
+            for (int item = 0; item < L6Parameters.motionBankItemCount(bank, false); ++item) {
+                int parameter = L6Parameters.motionBankParameter(bank, item, false);
+                check(parameters.add(parameter), "dual-mono motion bank item is unique");
+                check(L6Parameters.motionBankForParameter(parameter, false) == bank,
+                        "dual-mono motion bank lookup round-trips");
+            }
+        }
+        check(parameters.size() == 54,
+                "dual-mono motion exposes all 12 independent AUX routes");
+        for (int channel = 0; channel < L6Parameters.CHANNELS; ++channel) {
+            int aux1 = L6Parameters.channel(L6Parameters.AUX_1, channel);
+            int aux2 = L6Parameters.channel(L6Parameters.AUX_2, channel);
+            check(L6Parameters.motionBankForParameter(aux1, false)
+                            != L6Parameters.motionBankForParameter(aux2, false),
+                    "dual-mono AUX routes resolve to separate banks");
+            check(L6Parameters.motionBankItemForParameter(aux1, false) == channel
+                            && L6Parameters.motionBankItemForParameter(aux2, false) == channel,
+                    "dual-mono AUX routes retain their channel index");
+        }
     }
 
     private static void testAuxLink() {
@@ -141,6 +166,29 @@ public final class L6CoreTest {
             check(engine.stereoAuxAmount(pair) == value,
                     "stereo pair " + (pair + 1) + " reports its ganged amount");
         }
+    }
+
+    private static void testStereoAuxToggle() {
+        EventOutput output = new EventOutput();
+        L6Engine engine = new L6Engine(output);
+        check(engine.stereoAuxLinked(), "stereo AUX convention defaults on");
+        int leader = L6Parameters.channel(L6Parameters.AUX_1, 0);
+        int follower = L6Parameters.channel(L6Parameters.AUX_2, 1);
+        engine.touch(leader, 24, 1);
+        engine.touch(follower, 92, 1);
+        int eventCount = output.events.size();
+        engine.setStereoAuxLinked(false);
+        check(output.events.size() == eventCount,
+                "switching AUX layout sends no MIDI and preserves live values");
+        engine.setStereoAuxAmount(0, 70, 2);
+        check(engine.baseValue(leader) == 24 && engine.baseValue(follower) == 92,
+                "stereo pair control is inactive in dual-mono mode");
+        engine.configureLfo(0, leader, true, L6Engine.LFO_SINE,
+                L6Engine.LFO_BIPOLAR, L6Engine.LFO_RANGE_FULL, 127, 1.0,
+                2_000_000_000L);
+        engine.tick(2_250_000_000L);
+        check(engine.value(leader) == 127 && engine.value(follower) == 92,
+                "dual-mono motion does not mirror AUX 1 onto AUX 2");
     }
 
     private static void testStereoAuxMotion() {

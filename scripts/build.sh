@@ -49,8 +49,8 @@ jar cf "$STAGING/classes.jar" -C "$STAGING/classes" .
     -I "$ANDROID_JAR" \
     --min-sdk-version 23 \
     --target-sdk-version 34 \
-    --version-code 8 \
-    --version-name 0.7.0 \
+    --version-code 12 \
+    --version-name 0.9.1 \
     -o "$STAGING/base.apk"
 
 cp "$STAGING/base.apk" "$STAGING/with-dex.apk"

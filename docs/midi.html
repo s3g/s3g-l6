@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MIDI · s3g L6 Controller manual</title>
+    <meta name="description" content="Connect s3g L6 Controller to the Zoom LiveTrak L6 over USB or BLE MIDI and troubleshoot Android USB MIDI mode.">
+    <link rel="stylesheet" href="assets/styles.css"><script src="assets/lightbox.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"><a class="brand" href="index.html">s3g L6 Controller <span>manual</span></a><nav class="top-nav" aria-label="Manual chapters"><a href="index.html">Start</a><a href="interface.html">Interface</a><a href="sends-eq.html">Sends + EQ</a><a href="xfade.html">XFade</a><a href="motion.html">Motion</a><a href="lfo.html">LFO</a><a href="scenes.html">Scenes</a><a href="skins.html">Skins</a><a href="midi.html" aria-current="page">MIDI</a><a href="https://github.com/s3g/s3g-l6">GitHub</a></nav></header>
+    <div class="page-shell">
+      <main class="content" id="content">
+        <p class="eyebrow">Chapter 8</p><h1>MIDI and setup</h1>
+        <p class="lead">Use the L6 Mixer Control port over USB, or the same factory CC map through a bidirectional standard BLE MIDI adapter.</p>
+
+        <figure class="screen"><a class="figure-link" href="assets/screenshots/setup-connected-drawing.svg"><img src="assets/screenshots/setup-connected-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the Setup page showing L6 Port 2 connected, MIDI channel 1 and the guarded Push Tablet State control" decoding="async"></a><figcaption>A verified USB connection: <strong>L6 / Port 2</strong> appears in the panel and footer. Connecting does not push stored tablet values.</figcaption></figure>
+
+        <h2 id="usb">Reliable USB connection</h2>
+        <ol>
+          <li>Power the L6 from its dedicated right-side USB-C power port.</li>
+          <li>Connect a <strong>Micro-USB OTG adapter</strong> to the tablet. The adapter places the tablet in USB host mode.</li>
+          <li>Use a data-capable USB cable from the OTG adapter to the L6 <strong>top USB-C data port</strong>.</li>
+          <li>Open Android’s USB notification or USB preferences. Under <strong>Use USB for</strong>, select <strong>MIDI</strong>.</li>
+          <li>Open <strong>Setup</strong> in s3g L6 Controller and tap <strong>Rescan USB / BLE</strong>. A successful connection reads <strong>L6 / Port 2</strong> in green.</li>
+        </ol>
+        <div class="callout"><p><strong>Do not omit the OTG adapter.</strong> On the tested SM-T700, a direct Micro-USB-to-USB-C cable did not establish the required host connection. A data cable alone is not a substitute for an OTG adapter.</p></div>
+
+        <h2 id="missing-midi">If Android has no MIDI USB mode</h2>
+        <p>Some Android builds omit <strong>MIDI</strong> from the <strong>Use USB for</strong> menu. Follow the <a href="https://s3g.github.io/s3g-rout/midi.html#missing-midi">Shizuku USB-MIDI procedure documented for s3g ROUT</a>: pair and start Shizuku through Android Wireless debugging, then use s3g ROUT 0.18 or later to enable USB MIDI. Return to s3g L6 Controller, reconnect through the OTG adapter and rescan.</p>
+        <p>Shizuku normally needs to be started again after a tablet reboot. If it remains stuck while looking for Wireless debugging, turn Wireless debugging off and on and check Shizuku’s status again.</p>
+
+        <h2 id="ble">BLE MIDI</h2>
+        <ol>
+          <li>Connect a bidirectional standard BLE MIDI adapter to both L6 MIDI IN and MIDI OUT and provide power if the adapter requires it.</li>
+          <li>In the L6 settings, enable <strong>Mixer Control via MIDI</strong>, set <strong>MIDI Out Mode</strong> to <strong>Out</strong>, and match the MIDI channel shown in the app.</li>
+          <li>Allow Android <strong>Nearby devices</strong> access, enable Bluetooth, then tap <strong>Rescan USB / BLE</strong>.</li>
+        </ol>
+        <p>Both directions are needed for reliable feedback and touch takeover. A connection that reaches only L6 MIDI IN can move the mixer but cannot report hardware changes back to the tablet.</p>
+
+        <h2 id="setup-controls">Setup controls and state safety</h2>
+        <ul>
+          <li><strong>Rescan USB / BLE</strong> closes the current MIDI ports and searches again.</li>
+          <li><strong>MIDI Channel</strong> must match the channel configured for L6 Mixer Control.</li>
+          <li><strong>Display Skin</strong> switches among Blue, Light Gray and High Contrast. Important status colors remain visible, and the choice sends no MIDI. See <a href="skins.html">Display Skins</a>.</li>
+          <li><strong>Push Tablet State</strong> is deliberately guarded. Use it only when the tablet should become the authoritative mix state.</li>
+        </ul>
+        <div class="callout"><p><strong>Connecting never pushes a full state.</strong> Values are sent only when you operate a control, automation or LFO changes it, a tablet scene is recalled, or you confirm Push Tablet State twice.</p></div>
+
+        <h2 id="factory-map">Factory CC map</h2>
+        <div class="table-scroll"><table><thead><tr><th>Control</th><th>Channels</th><th>CC</th></tr></thead><tbody>
+          <tr><td>EQ high</td><td>1–6</td><td>1–6</td></tr><tr><td>EQ mid frequency</td><td>1–6</td><td>11–16</td></tr><tr><td>EQ mid</td><td>1–6</td><td>21–26</td></tr><tr><td>EQ low</td><td>1–6</td><td>33–38</td></tr><tr><td>AUX 1</td><td>1–6</td><td>43–48</td></tr><tr><td>AUX 2</td><td>1–6</td><td>53–58</td></tr><tr><td>EFX send</td><td>1–6</td><td>63–68</td></tr><tr><td>Pan</td><td>1–6</td><td>73–78</td></tr><tr><td>Level</td><td>1–6</td><td>83–88</td></tr><tr><td>Mute</td><td>1–3 / 4–6</td><td>93–95 / 102–104</td></tr><tr><td>Mono ×2</td><td>3–4</td><td>109–110</td></tr><tr><td>USB input</td><td>5–6</td><td>113–114</td></tr><tr><td>EFX type / Compressor</td><td>Global</td><td>117 / 119</td></tr>
+        </tbody></table></div>
+        <p>The app expects the factory Zoom L6 map and ordinary 7-bit CC values. Hardware scenes A–C use Program Change 0–2. Custom maps are not read by this build.</p>
+
+        <h2 id="troubleshooting">Troubleshooting</h2>
+        <div class="table-scroll"><table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody>
+          <tr><td>No USB connection</td><td>Use a Micro-USB <strong>OTG adapter</strong>, not only a Micro-USB-to-USB-C cable. Confirm the second cable carries data, use the L6 top USB-C port, power the L6 separately, select Android’s MIDI USB mode, then rescan.</td></tr>
+          <tr><td>MIDI is missing from Android USB choices</td><td>Follow the <a href="https://s3g.github.io/s3g-rout/midi.html#missing-midi">s3g ROUT Shizuku procedure</a> to enable USB MIDI, then reconnect the OTG chain and rescan.</td></tr>
+          <tr><td>Connected to the wrong USB port</td><td>The app needs L6 virtual <strong>Port 2</strong>, the Mixer Control port. A valid connection is shown in green as L6 / Port 2.</td></tr>
+          <tr><td>BLE adapter is not found</td><td>Allow Android Nearby devices access, enable Bluetooth, power the adapter and confirm that it supports standard BLE MIDI.</td></tr>
+          <tr><td>App sends but receives no feedback</td><td>Use a bidirectional adapter, connect both L6 MIDI IN and OUT, and set MIDI Out Mode to Out.</td></tr>
+          <tr><td>Connection is green but controls do nothing</td><td>Enable Mixer Control via MIDI, match the app and L6 MIDI channels, and restore the factory CC map if it was customized.</td></tr>
+          <tr><td>Tablet does not charge during USB control</td><td>Host mode occupies the tablet connector. Use BLE MIDI or a compatible powered OTG arrangement for longer sessions.</td></tr>
+        </tbody></table></div>
+
+        <h2 id="limits">Limits</h2>
+        <ul><li>Control resolution is 0–127.</li><li>Stereo AUX gangs two mono buses; it does not change the L6 into a true stereo AUX bus. Disable it for independent mono sends.</li><li>Master, Monitor and EFX Return are not available as mapped MIDI parameters.</li></ul>
+
+        <nav class="chapter-nav" aria-label="Adjacent chapters"><a href="skins.html" rel="prev">← Display Skins</a><a href="index.html" rel="next">Start →</a></nav>
+      </main>
+      <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#usb">Reliable USB connection</a></li><li><a href="#missing-midi">Missing MIDI mode</a></li><li><a href="#ble">BLE MIDI</a></li><li><a href="#setup-controls">Setup controls</a></li><li><a href="#factory-map">Factory CC map</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#limits">Limits</a></li></ul></nav>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged manual figure"><form method="dialog"><button type="submit" autofocus>Close image</button></form><img alt=""></dialog>
+  </body>
+</html>

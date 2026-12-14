@@ -32,8 +32,9 @@
 
     <application
         android:allowBackup="false"
-        android:icon="@drawable/ic_l6_controller"
+        android:icon="@mipmap/ic_l6_controller"
         android:label="s3g L6 Controller"
+        android:roundIcon="@mipmap/ic_l6_controller"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name=".L6ControllerActivity"

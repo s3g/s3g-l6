@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+<title id="title">Connected Setup page diagram</title>
+<desc id="desc">Clean vector diagram of Setup connected to L6 Port 2 with MIDI channel, three display skins, and guarded state push.</desc>
+<rect x="0" y="0" width="1280" height="800" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="80" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<text x="18" y="49" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">s3g  L6 CONTROLLER</text>
+<rect x="280" y="12" width="110" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="335" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MIX</text>
+<rect x="400" y="12" width="165" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="482.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SENDS / EQ</text>
+<rect x="575" y="12" width="110" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="630" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">XFADE</text>
+<rect x="695" y="12" width="125" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="757.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MOTION</text>
+<rect x="830" y="12" width="155" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="907.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">LFO SETUP</text>
+<rect x="995" y="12" width="130" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1060" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SCENES</text>
+<rect x="1135" y="12" width="127" height="56" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="1198.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">SETUP</text>
+<rect x="0" y="758" width="1280" height="42" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<text x="18" y="784" text-anchor="start" fill="#16824b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500">L6  /  PORT 2</text>
+<text x="1262" y="784" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">FACTORY MAP  /  CH 1  /  7-BIT CC</text>
+<rect x="18" y="94" width="608" height="650" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="18" y="94" width="608" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="18" y1="95" x2="626" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="27" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">MIDI CONNECTION</text>
+<rect x="642" y="94" width="620" height="650" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="642" y="94" width="620" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="642" y1="95" x2="1262" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="651" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">STATE SAFETY</text>
+<text x="48" y="150" text-anchor="start" fill="#16824b" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="600">L6  /  PORT 2</text>
+<text x="48" y="188" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">USB PORT 2  /  BLE MIDI IN + OUT</text>
+<rect x="48" y="224" width="252" height="44" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="174" y="250" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">RESCAN USB / BLE</text>
+<text x="48" y="304" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">BLE REQUIRES ANDROID NEARBY-DEVICES ACCESS.</text>
+<text x="48" y="342" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MIDI CHANNEL</text>
+<rect x="48" y="366" width="62" height="44" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="79" y="392" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">−</text>
+<text x="174" y="401" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="400">1</text>
+<rect x="238" y="366" width="62" height="44" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="269" y="392" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">+</text>
+<text x="48" y="452" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MATCH THIS TO THE L6 EDITOR MIDI CHANNEL.</text>
+<text x="48" y="532" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">FACTORY CC MAP</text>
+<text x="48" y="568" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">EQ 1–38  /  AUX 43–58  /  EFX 63–68</text>
+<text x="48" y="596" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">PAN 73–78  /  LEVEL 83–88  /  MUTE 93–104</text>
+<text x="48" y="624" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">MONO 109–110  /  USB 113–114  /  GLOBAL 117 + 119</text>
+<text x="48" y="666" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">DISPLAY SKIN</text>
+<rect x="48" y="680" width="162" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="129" y="708" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">BLUE</text>
+<rect x="224" y="680" width="198" height="48" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="323" y="708" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">LIGHT GRAY</text>
+<rect x="436" y="680" width="164" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="518" y="708" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">HIGH CONTRAST</text>
+<text x="672" y="150" text-anchor="start" fill="#16824b" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="600">CONNECTING NEVER PUSHES STORED VALUES.</text>
+<text x="672" y="196" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">USE THIS ONLY WHEN THE TABLET SHOULD BECOME</text>
+<text x="672" y="224" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">THE AUTHORITATIVE MIX STATE.</text>
+<rect x="672" y="274" width="364" height="54" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="854" y="305" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PUSH TABLET STATE</text>
+<text x="672" y="470" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">LIMITS</text>
+<text x="672" y="506" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">• CONTROL RESOLUTION IS 0–127.</text>
+<text x="672" y="536" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">• AUX LINK DOES NOT CHANGE L6 AUDIO TOPOLOGY.</text>
+<text x="672" y="566" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">• CUSTOM L6 CC MAPS ARE NOT READ IN THIS BUILD.</text>
+<text x="672" y="596" text-anchor="start" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">• MASTER, MONITOR AND EFX RETURN ARE NOT MIDI PARAMETERS.</text>
+</svg>

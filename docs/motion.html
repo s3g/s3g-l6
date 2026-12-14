@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Motion · s3g L6 Controller manual</title>
+    <meta name="description" content="Record six touch gestures at once or route Zoom L6 parameters to an LFO.">
+    <link rel="stylesheet" href="assets/styles.css"><script src="assets/lightbox.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header"><a class="brand" href="index.html">s3g L6 Controller <span>manual</span></a><nav class="top-nav" aria-label="Manual chapters"><a href="index.html">Start</a><a href="interface.html">Interface</a><a href="sends-eq.html">Sends + EQ</a><a href="xfade.html">XFade</a><a href="motion.html" aria-current="page">Motion</a><a href="lfo.html">LFO</a><a href="scenes.html">Scenes</a><a href="skins.html">Skins</a><a href="midi.html">MIDI</a><a href="https://github.com/s3g/s3g-l6">GitHub</a></nav></header>
+    <div class="page-shell">
+      <main class="content" id="content">
+        <p class="eyebrow">Chapter 4</p><h1>Motion</h1>
+        <p class="lead">Banks put a complete six-channel parameter family on screen with an independent mode and automation transport for every item.</p>
+
+        <figure class="screen"><a class="figure-link" href="assets/screenshots/motion-drawing.svg"><img src="assets/screenshots/motion-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the Motion Pan bank with six differently positioned faders and individual Touch, Arm, Play and Clear controls" decoding="async"></a><figcaption>The Pan bank shows all six channels. The highlighted strip is the current Motion selection used when assigning an LFO.</figcaption></figure>
+
+        <h2 id="banks">Choose a bank</h2>
+        <p>Level, Pan, EQ High, EQ Mid, EQ Low, Mid Frequency and EFX show six channel faders. With Stereo AUX enabled, ST AUX shows three wide faders for pairs 1/2, 3/4 and 5/6. With it disabled, separate AUX 1 and AUX 2 banks each show six independent channel faders.</p>
+        <p>Changing bank keeps the corresponding channel or stereo pair selected where possible.</p>
+
+        <h2 id="touch-mode">Touch mode</h2>
+        <p>Touch enables gesture recording for that item. Tap <strong>Arm</strong>, move the fader and release to close the loop. Every visible item can be armed, played, cleared and moved independently; multi-touch can start several recordings together.</p>
+        <table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td>Manual</td><td>No recording is armed or playing.</td></tr><tr><td>Armed</td><td>Recording will begin on the first touch.</td></tr><tr><td>Recording</td><td>Touch movement is being added to the loop.</td></tr><tr><td>Playing</td><td>The completed gesture is looping.</td></tr></tbody></table>
+
+        <h2 id="lfo-mode">LFO mode</h2>
+        <p>Tap <strong>Touch</strong> to change that item to <strong>LFO</strong>. The current LFO slot becomes its target and touch-automation playback stops. Changing the item back to Touch preserves its recorded points but disables LFO control of that target.</p>
+
+        <h2 id="shared-views">Shared values across pages</h2>
+        <p>Motion is not a separate copy of the mix. The same effective value drives the Mix and Sends / EQ graphics, incoming feedback and outgoing CC. Stereo AUX motion drives both intended routes and clears the crossed routes throughout playback; dual-mono motion leaves every AUX route independent.</p>
+
+        <nav class="chapter-nav" aria-label="Adjacent chapters"><a href="xfade.html" rel="prev">← XFade</a><a href="lfo.html" rel="next">LFO →</a></nav>
+      </main>
+      <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#banks">Choose a bank</a></li><li><a href="#touch-mode">Touch mode</a></li><li><a href="#lfo-mode">LFO mode</a></li><li><a href="#shared-views">Shared values</a></li></ul></nav>
+    </div>
+    <dialog class="lightbox" aria-label="Enlarged manual figure"><form method="dialog"><button type="submit" autofocus>Close image</button></form><img alt=""></dialog>
+  </body>
+</html>

@@ -48,11 +48,13 @@ receiving a cancelled gesture releases all outstanding parameter touches.
 
 ## Motion and LFO banks
 
-The Motion page uses eight named banks for Level, Pan, EQ High, EQ Mid, EQ Low,
-Mid Frequency, stereo AUX and EFX. Channel banks expose six live,
-multi-touchable faders. Stereo AUX exposes three pair faders for channels 1/2,
-3/4 and 5/6; each drives its odd channel to AUX 1 and even channel to AUX 2
-with one shared Motion automation or LFO target. Each fader has a paired
+The Motion page uses named banks for Level, Pan, EQ High, EQ Mid, EQ Low,
+Mid Frequency, AUX and EFX. Channel banks expose six live, multi-touchable
+faders. Stereo AUX exposes three pair faders for channels 1/2, 3/4 and 5/6;
+each drives its odd channel to AUX 1 and even channel to AUX 2 with one shared
+Motion automation or LFO target. Dual-mono mode replaces that bank with
+separate six-fader AUX 1 and AUX 2 banks. Changing modes only changes the
+controller layout and never emits or rewrites send values. Each fader has a paired
 TOUCH/LFO mode switch plus its own ARM, PLAY and CLEAR controls. ARM selects
 that item and switches it to TOUCH, so several lanes can be armed directly
 before a simultaneous gesture without using a separate selected-target panel.

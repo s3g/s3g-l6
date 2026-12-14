@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+<title id="title">Motion page diagram</title>
+<desc id="desc">Clean vector diagram of the Motion Pan bank with six independent faders and automation controls.</desc>
+<rect x="0" y="0" width="1280" height="800" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="80" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<text x="18" y="49" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">s3g  L6 CONTROLLER</text>
+<rect x="280" y="12" width="110" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="335" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MIX</text>
+<rect x="400" y="12" width="165" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="482.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SENDS / EQ</text>
+<rect x="575" y="12" width="110" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="630" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">XFADE</text>
+<rect x="695" y="12" width="125" height="56" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="757.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">MOTION</text>
+<rect x="830" y="12" width="155" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="907.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">LFO SETUP</text>
+<rect x="995" y="12" width="130" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1060" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SCENES</text>
+<rect x="1135" y="12" width="127" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1198.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SETUP</text>
+<rect x="0" y="758" width="1280" height="42" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<text x="18" y="784" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500">CONNECT ZOOM L6 USB OR BLE MIDI</text>
+<text x="1262" y="784" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">FACTORY MAP  /  CH 1  /  7-BIT CC</text>
+<rect x="18" y="94" width="1244" height="80" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="18" y="94" width="1244" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="18" y1="95" x2="1262" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="27" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">MOTION TARGET BANK</text>
+<rect x="36" y="136" width="144" height="36" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="108" y="158" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">LEVEL</text>
+<rect x="188" y="136" width="144" height="36" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="260" y="158" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">PAN</text>
+<rect x="340" y="136" width="144" height="36" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="412" y="158" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">EQ HIGH</text>
+<rect x="492" y="136" width="144" height="36" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="564" y="158" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">EQ MID</text>
+<rect x="644" y="136" width="144" height="36" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="716" y="158" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">EQ LOW</text>
+<rect x="796" y="136" width="144" height="36" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="868" y="158" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MID FREQ</text>
+<rect x="948" y="136" width="144" height="36" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1020" y="158" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ST AUX</text>
+<rect x="1100" y="136" width="144" height="36" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1172" y="158" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">EFX</text>
+<rect x="18" y="184" width="197.33333333333334" height="560" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="18" y="184" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="18" y1="185" x2="215.33333333333334" y2="185" stroke="#171717" stroke-width="2"/>
+<text x="27" y="205" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 1  /  MANUAL</text>
+<rect x="53" y="226" width="127.33333333333334" height="274" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="116.66666666666667" y1="236" x2="116.66666666666667" y2="490" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="58" y="413.88" width="117.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="116.66666666666667" y="492" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R18</text>
+<rect x="28" y="512" width="177.33333333333334" height="42" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="116.66666666666667" y="537" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">TOUCH</text>
+<rect x="28" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="56.22222222222223" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="88.44444444444446" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="116.66666666666669" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="148.8888888888889" y="566" width="56.44444444444444" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="177.11111111111114" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="116.66666666666667" y="650" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">AUTOMATION OFF</text>
+<text x="116.66666666666667" y="688" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ARM, THEN MOVE</text>
+<rect x="227.33333333333334" y="184" width="197.33333333333334" height="560" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="227.33333333333334" y="184" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="227.33333333333334" y1="185" x2="424.6666666666667" y2="185" stroke="#171717" stroke-width="2"/>
+<text x="236.33333333333334" y="205" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 2  /  MANUAL</text>
+<rect x="262.33333333333337" y="226" width="127.33333333333334" height="274" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="326.00000000000006" y1="236" x2="326.00000000000006" y2="490" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="267.33333333333337" y="327.52" width="117.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="326.00000000000006" y="492" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R40</text>
+<rect x="237.33333333333334" y="512" width="177.33333333333334" height="42" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="326" y="537" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">TOUCH</text>
+<rect x="237.33333333333334" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="265.55555555555554" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="297.77777777777777" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="326" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="358.22222222222223" y="566" width="56.44444444444444" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="386.44444444444446" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="326" y="650" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">AUTOMATION OFF</text>
+<text x="326" y="688" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ARM, THEN MOVE</text>
+<rect x="436.6666666666667" y="184" width="197.33333333333334" height="560" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="436.6666666666667" y="184" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="436.6666666666667" y1="185" x2="634" y2="185" stroke="#171717" stroke-width="2"/>
+<text x="445.6666666666667" y="205" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 3  /  MANUAL</text>
+<rect x="471.6666666666667" y="226" width="127.33333333333334" height="274" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="535.3333333333334" y1="236" x2="535.3333333333334" y2="490" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="476.6666666666667" y="271.64" width="117.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="535.3333333333334" y="492" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R54</text>
+<rect x="446.6666666666667" y="512" width="177.33333333333334" height="42" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="535.3333333333334" y="537" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">TOUCH</text>
+<rect x="446.6666666666667" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="474.8888888888889" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="507.11111111111114" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="535.3333333333334" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="567.5555555555555" y="566" width="56.44444444444444" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="595.7777777777777" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="535.3333333333334" y="650" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">AUTOMATION OFF</text>
+<text x="535.3333333333334" y="688" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ARM, THEN MOVE</text>
+<rect x="646" y="184" width="197.33333333333334" height="560" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="646" y="184" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="646" y1="185" x2="843.3333333333334" y2="185" stroke="#171717" stroke-width="2"/>
+<text x="655" y="205" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 4  /  MANUAL</text>
+<rect x="681" y="226" width="127.33333333333334" height="274" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="744.6666666666666" y1="236" x2="744.6666666666666" y2="490" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="686" y="342.76" width="117.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="744.6666666666666" y="492" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R36</text>
+<rect x="656" y="512" width="177.33333333333334" height="42" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="744.6666666666666" y="537" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">TOUCH</text>
+<rect x="656" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="684.2222222222222" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="716.4444444444445" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="744.6666666666666" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="776.8888888888889" y="566" width="56.44444444444444" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="805.1111111111111" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="744.6666666666666" y="650" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">AUTOMATION OFF</text>
+<text x="744.6666666666666" y="688" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ARM, THEN MOVE</text>
+<rect x="855.3333333333334" y="184" width="197.33333333333334" height="560" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="855.3333333333334" y="184" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="855.3333333333334" y1="185" x2="1052.6666666666667" y2="185" stroke="#171717" stroke-width="2"/>
+<text x="864.3333333333334" y="205" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 5  /  MANUAL</text>
+<rect x="890.3333333333334" y="226" width="127.33333333333334" height="274" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="954" y1="236" x2="954" y2="490" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="895.3333333333334" y="307.20000000000005" width="117.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="954" y="492" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R45</text>
+<rect x="865.3333333333334" y="512" width="177.33333333333334" height="42" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="954" y="537" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">TOUCH</text>
+<rect x="865.3333333333334" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="893.5555555555555" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="925.7777777777778" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="954" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="986.2222222222223" y="566" width="56.44444444444444" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1014.4444444444445" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="954" y="650" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">AUTOMATION OFF</text>
+<text x="954" y="688" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ARM, THEN MOVE</text>
+<rect x="1064.6666666666667" y="184" width="197.33333333333334" height="560" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="1064.6666666666667" y="184" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="1064.6666666666667" y1="185" x2="1262" y2="185" stroke="#171717" stroke-width="2"/>
+<text x="1073.6666666666667" y="205" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 6  /  MANUAL</text>
+<rect x="1099.6666666666667" y="226" width="127.33333333333334" height="274" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1163.3333333333335" y1="236" x2="1163.3333333333335" y2="490" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="1104.6666666666667" y="291.96" width="117.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1163.3333333333335" y="492" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R49</text>
+<rect x="1074.6666666666667" y="512" width="177.33333333333334" height="42" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="1163.3333333333335" y="537" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">TOUCH</text>
+<rect x="1074.6666666666667" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1102.888888888889" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="1135.111111111111" y="566" width="56.44444444444445" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1163.3333333333333" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="1195.5555555555557" y="566" width="56.44444444444444" height="46" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1223.7777777777778" y="593" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="1163.3333333333335" y="650" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">AUTOMATION OFF</text>
+<text x="1163.3333333333335" y="688" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400">ARM, THEN MOVE</text>
+</svg>

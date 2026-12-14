@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Start · s3g L6 Controller manual</title>
+    <meta name="description" content="Set up s3g L6 Controller for the Zoom LiveTrak L6 and record a first touch-automation loop.">
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/lightbox.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html">s3g L6 Controller <span>manual</span></a>
+      <nav class="top-nav" aria-label="Manual chapters">
+        <a href="index.html" aria-current="page">Start</a><a href="interface.html">Interface</a><a href="sends-eq.html">Sends + EQ</a><a href="xfade.html">XFade</a><a href="motion.html">Motion</a><a href="lfo.html">LFO</a><a href="scenes.html">Scenes</a><a href="skins.html">Skins</a><a href="midi.html">MIDI</a><a href="https://github.com/s3g/s3g-l6">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="page-shell">
+      <main class="content" id="content">
+        <p class="eyebrow">Zoom LiveTrak L6 · Android controller</p>
+        <h1 class="home-title">s3g L6 Controller</h1>
+        <hr class="home-title-rule">
+        <p class="lead">A performance controller for six-channel mixing, switchable stereo or dual-mono sends, touch automation, LFO motion, crossfades and interpolated scenes, with Blue, Light Gray and High Contrast Color display skins.</p>
+        <span class="version-chip">manual · 0.9.1</span>
+        <p>This manual describes <strong>s3g L6 Controller 0.9.1</strong> on the SM-T700 running Android 14. The app uses the factory Zoom L6 MIDI map over direct USB or a bidirectional standard BLE MIDI adapter.</p>
+
+        <figure class="screen">
+          <a class="figure-link" href="assets/screenshots/mix-drawing.svg">
+            <img src="assets/screenshots/mix-drawing.svg" width="1280" height="800" alt="Clean vector diagram of the Mix page with six independently positioned channel faders, automation controls, pan, mute and solo" decoding="async">
+          </a>
+          <figcaption>Mix keeps all six levels and their automation states visible. Independent multi-touch tracking allows several faders to move or record together.</figcaption>
+        </figure>
+
+        <div class="callout">
+          <p><strong>Connection safety:</strong> opening or rescanning MIDI never pushes saved tablet values. The L6 remains authoritative until you move a control, recall a tablet scene, or confirm <strong>Push Tablet State</strong> twice.</p>
+        </div>
+
+        <h2 id="install">Install</h2>
+        <ol>
+          <li>Install the current signed APK on the tablet and allow Android <strong>Nearby devices</strong> access when BLE MIDI is required.</li>
+          <li>Open <strong>s3g L6 Controller</strong> in landscape orientation.</li>
+          <li>Open <a href="midi.html">MIDI</a> in this manual before connecting if the L6 MIDI channel or factory CC map has been changed.</li>
+        </ol>
+
+        <h2 id="connect">Connect</h2>
+        <h3>Direct USB</h3>
+        <ol>
+          <li>Power the L6 separately.</li>
+          <li>Insert a <strong>Micro-USB OTG adapter</strong> into the tablet, then connect the adapter to the L6 top USB-C data port with a data-capable USB cable.</li>
+          <li>In Android USB preferences, set <strong>Use USB for</strong> to <strong>MIDI</strong>. If MIDI is absent, follow the <a href="midi.html#missing-midi">Shizuku procedure documented for s3g ROUT</a>.</li>
+          <li>Open <strong>Setup</strong> and press <strong>Rescan USB / BLE</strong>. The footer turns green when the app opens the L6 Mixer Control port.</li>
+        </ol>
+        <div class="callout"><p><strong>The OTG adapter matters.</strong> On the tested tablet, a direct Micro-USB-to-USB-C cable did not establish the required USB host MIDI connection.</p></div>
+        <h3>BLE MIDI</h3>
+        <ol>
+          <li>Connect a bidirectional standard BLE MIDI adapter to both L6 MIDI IN and MIDI OUT.</li>
+          <li>Enable <strong>Mixer Control via MIDI</strong>, set <strong>MIDI Out Mode</strong> to <strong>Out</strong>, and match the app’s MIDI channel.</li>
+          <li>Open <strong>Setup</strong> and press <strong>Rescan USB / BLE</strong>.</li>
+        </ol>
+
+        <h2 id="first-loop">First automation loop</h2>
+        <ol>
+          <li>On Mix, tap <strong>Arm</strong> below one channel level.</li>
+          <li>Touch and move that fader. Recording starts with the first touch.</li>
+          <li>Lift your finger. The captured gesture immediately becomes a repeating loop.</li>
+          <li>Use <strong>Play</strong> to pause or resume it and <strong>Clr</strong> to remove it.</li>
+          <li>Arm several channels and use multi-touch to record them together.</li>
+        </ol>
+
+        <h2 id="manual">Manual</h2>
+        <dl class="section-links">
+          <div><dt><a href="interface.html">Interface</a></dt><dd>Navigation, six mixer strips, feedback, level automation and display skins.</dd></div>
+          <div><dt><a href="sends-eq.html">Sends + EQ</a></dt><dd>Four-band tone controls, EFX and switchable stereo or dual-mono sends.</dd></div>
+          <div><dt><a href="xfade.html">XFade</a></dt><dd>Assign two channels, set trims and perform level crossfades.</dd></div>
+          <div><dt><a href="motion.html">Motion</a></dt><dd>Banked six-fader automation and per-item Touch/LFO selection.</dd></div>
+          <div><dt><a href="lfo.html">LFO</a></dt><dd>Eight modulation slots, shapes, directions, depth and range.</dd></div>
+          <div><dt><a href="scenes.html">Scenes</a></dt><dd>Eight tablet scenes, interpolation and three L6 hardware scenes.</dd></div>
+          <div><dt><a href="skins.html">Display Skins</a></dt><dd>Choose Blue, Light Gray or High Contrast Color without changing MIDI state.</dd></div>
+          <div><dt><a href="midi.html">MIDI</a></dt><dd>USB, BLE, channel matching, state safety and troubleshooting.</dd></div>
+        </dl>
+
+        <nav class="chapter-nav" aria-label="Adjacent chapters"><span></span><a href="interface.html" rel="next">Interface →</a></nav>
+      </main>
+
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        <ul><li><a href="#install">Install</a></li><li><a href="#connect">Connect</a></li><li><a href="#first-loop">First automation loop</a></li><li><a href="#manual">Manual</a></li></ul>
+      </nav>
+    </div>
+
+    <dialog class="lightbox" aria-label="Enlarged manual figure"><form method="dialog"><button type="submit" autofocus>Close image</button></form><img alt=""></dialog>
+  </body>
+</html>

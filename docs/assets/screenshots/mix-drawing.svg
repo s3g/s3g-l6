@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc" shape-rendering="geometricPrecision">
+<title id="title">Mix page diagram</title>
+<desc id="desc">Clean vector diagram of six Mix channel strips with varied fader and pan positions.</desc>
+<rect x="0" y="0" width="1280" height="800" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="1280" height="80" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<text x="18" y="49" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600">s3g  L6 CONTROLLER</text>
+<rect x="280" y="12" width="110" height="56" fill="#d8d9d6" stroke="#171717" stroke-width="2"/>
+<text x="335" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600">MIX</text>
+<rect x="400" y="12" width="165" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="482.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SENDS / EQ</text>
+<rect x="575" y="12" width="110" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="630" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">XFADE</text>
+<rect x="695" y="12" width="125" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="757.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MOTION</text>
+<rect x="830" y="12" width="155" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="907.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">LFO SETUP</text>
+<rect x="995" y="12" width="130" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1060" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SCENES</text>
+<rect x="1135" y="12" width="127" height="56" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1198.5" y="44" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SETUP</text>
+<rect x="0" y="758" width="1280" height="42" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<text x="18" y="784" text-anchor="start" fill="#a76500" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="500">CONNECT ZOOM L6 USB OR BLE MIDI</text>
+<text x="1262" y="784" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">FACTORY MAP  /  CH 1  /  7-BIT CC</text>
+<rect x="18" y="94" width="197.33333333333334" height="650" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="18" y="94" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="18" y1="95" x2="215.33333333333334" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="27" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 1  /  PAIR 1</text>
+<text x="30" y="146" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">LEVEL  MANUAL</text>
+<rect x="50" y="152" width="133.33333333333334" height="303" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="116.66666666666667" y1="162" x2="116.66666666666667" y2="445" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="55" y="328.5826771653543" width="123.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="116.66666666666667" y="447" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">050</text>
+<rect x="28" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="56.22222222222223" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="88.44444444444446" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="116.66666666666669" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="148.8888888888889" y="486" width="56.44444444444444" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="177.11111111111114" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="28" y="560" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">PAN</text>
+<rect x="28" y="566" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="38" y1="590" x2="195.33333333333334" y2="590" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="67.61333333333334" y="571" width="10" height="38" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="198.33333333333334" y="581" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">L28</text>
+<rect x="28" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="70.33333333333334" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MUTE</text>
+<rect x="120.66666666666667" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="163" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SOLO</text>
+<text x="116.66666666666667" y="716" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">STEREO PAIR 1</text>
+<rect x="227.33333333333334" y="94" width="197.33333333333334" height="650" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="227.33333333333334" y="94" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="227.33333333333334" y1="95" x2="424.6666666666667" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="236.33333333333334" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 2  /  PAIR 1</text>
+<text x="239.33333333333334" y="146" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">LEVEL  MANUAL</text>
+<rect x="259.33333333333337" y="152" width="133.33333333333334" height="303" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="326.00000000000006" y1="162" x2="326.00000000000006" y2="445" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="264.33333333333337" y="339.72440944881885" width="123.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="326.00000000000006" y="447" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">045</text>
+<rect x="237.33333333333334" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="265.55555555555554" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="297.77777777777777" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="326" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="358.22222222222223" y="486" width="56.44444444444444" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="386.44444444444446" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="237.33333333333334" y="560" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">PAN</text>
+<rect x="237.33333333333334" y="566" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="247.33333333333334" y1="590" x2="404.6666666666667" y2="590" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="339.88" y="571" width="10" height="38" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="407.6666666666667" y="581" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R19</text>
+<rect x="237.33333333333334" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="279.6666666666667" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MUTE</text>
+<rect x="330" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="372.3333333333333" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SOLO</text>
+<text x="326" y="716" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">STEREO PAIR 1</text>
+<rect x="436.6666666666667" y="94" width="197.33333333333334" height="650" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="436.6666666666667" y="94" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="436.6666666666667" y1="95" x2="634" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="445.6666666666667" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 3  /  PAIR 2</text>
+<text x="448.6666666666667" y="146" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">LEVEL  MANUAL</text>
+<rect x="468.6666666666667" y="152" width="133.33333333333334" height="303" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="535.3333333333334" y1="162" x2="535.3333333333334" y2="445" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="473.6666666666667" y="292.92913385826773" width="123.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="535.3333333333334" y="447" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">066</text>
+<rect x="446.6666666666667" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="474.8888888888889" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="507.11111111111114" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="535.3333333333334" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="567.5555555555555" y="486" width="56.44444444444444" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="595.7777777777777" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="446.6666666666667" y="560" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">PAN</text>
+<rect x="446.6666666666667" y="566" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="456.6666666666667" y1="590" x2="614" y2="590" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="590.12" y="571" width="10" height="38" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="617" y="581" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R49</text>
+<rect x="446.6666666666667" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="489" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MUTE</text>
+<rect x="539.3333333333334" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="581.6666666666667" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SOLO</text>
+<rect x="446.6666666666667" y="687" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="535.3333333333334" y="715" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MONO ×2</text>
+<rect x="646" y="94" width="197.33333333333334" height="650" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="646" y="94" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="646" y1="95" x2="843.3333333333334" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="655" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 4  /  PAIR 2</text>
+<text x="658" y="146" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">LEVEL  MANUAL</text>
+<rect x="678" y="152" width="133.33333333333334" height="303" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="744.6666666666666" y1="162" x2="744.6666666666666" y2="445" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="683" y="440" width="123.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="744.6666666666666" y="447" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">000</text>
+<rect x="656" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="684.2222222222222" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="716.4444444444445" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="744.6666666666666" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="776.8888888888889" y="486" width="56.44444444444444" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="805.1111111111111" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="656" y="560" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">PAN</text>
+<rect x="656" y="566" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="666" y1="590" x2="823.3333333333334" y2="590" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="771.1333333333333" y="571" width="10" height="38" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="826.3333333333334" y="581" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R32</text>
+<rect x="656" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="698.3333333333334" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MUTE</text>
+<rect x="748.6666666666666" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="791" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SOLO</text>
+<rect x="656" y="687" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="744.6666666666666" y="715" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MONO ×2</text>
+<rect x="855.3333333333334" y="94" width="197.33333333333334" height="650" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="855.3333333333334" y="94" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="855.3333333333334" y1="95" x2="1052.6666666666667" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="864.3333333333334" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 5  /  PAIR 3</text>
+<text x="867.3333333333334" y="146" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">LEVEL  MANUAL</text>
+<rect x="887.3333333333334" y="152" width="133.33333333333334" height="303" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="954" y1="162" x2="954" y2="445" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="892.3333333333334" y="344.1811023622047" width="123.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="954" y="447" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">043</text>
+<rect x="865.3333333333334" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="893.5555555555555" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="925.7777777777778" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="954" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="986.2222222222223" y="486" width="56.44444444444444" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1014.4444444444445" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="865.3333333333334" y="560" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">PAN</text>
+<rect x="865.3333333333334" y="566" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="875.3333333333334" y1="590" x2="1032.6666666666667" y2="590" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="993.0533333333334" y="571" width="10" height="38" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1035.6666666666667" y="581" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R39</text>
+<rect x="865.3333333333334" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="907.6666666666667" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MUTE</text>
+<rect x="958" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1000.3333333333334" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SOLO</text>
+<rect x="865.3333333333334" y="687" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="954" y="715" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">USB IN</text>
+<rect x="1064.6666666666667" y="94" width="197.33333333333334" height="650" fill="#ffffff" stroke="#171717" stroke-width="1"/>
+<rect x="1064.6666666666667" y="94" width="197.33333333333334" height="30" fill="#eeeeeb" stroke="none" stroke-width="1"/>
+<line x1="1064.6666666666667" y1="95" x2="1262" y2="95" stroke="#171717" stroke-width="2"/>
+<text x="1073.6666666666667" y="115" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500">CH 6  /  PAIR 3</text>
+<text x="1076.6666666666667" y="146" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">LEVEL  MANUAL</text>
+<rect x="1096.6666666666667" y="152" width="133.33333333333334" height="303" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1163.3333333333335" y1="162" x2="1163.3333333333335" y2="445" stroke="#c8c9c6" stroke-width="3"/>
+<rect x="1101.6666666666667" y="366.46456692913387" width="123.33333333333334" height="10" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1163.3333333333335" y="447" text-anchor="middle" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">033</text>
+<rect x="1074.6666666666667" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1102.888888888889" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">ARM</text>
+<rect x="1135.111111111111" y="486" width="56.44444444444445" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1163.3333333333333" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">PLAY</text>
+<rect x="1195.5555555555557" y="486" width="56.44444444444444" height="50" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1223.7777777777778" y="515" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">CLR</text>
+<text x="1074.6666666666667" y="560" text-anchor="start" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400">PAN</text>
+<rect x="1074.6666666666667" y="566" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<line x1="1084.6666666666667" y1="590" x2="1242" y2="590" stroke="#c8c9c6" stroke-width="4"/>
+<rect x="1211.8266666666668" y="571" width="10" height="38" fill="#70716f" stroke="none" stroke-width="1"/>
+<text x="1245" y="581" text-anchor="end" fill="#70716f" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400">R45</text>
+<rect x="1074.6666666666667" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1117" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">MUTE</text>
+<rect x="1167.3333333333335" y="627" width="84.66666666666667" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1209.6666666666667" y="655" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">SOLO</text>
+<rect x="1074.6666666666667" y="687" width="177.33333333333334" height="48" fill="#ffffff" stroke="#70716f" stroke-width="1"/>
+<text x="1163.3333333333335" y="715" text-anchor="middle" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400">USB IN</text>
+</svg>

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+  <title id="title">s3g L6 Controller display skins</title>
+  <desc id="desc">Vector comparison of the Blue, Light Gray, and High Contrast Color display skins with their retained status colors.</desc>
+  <rect width="1280" height="800" fill="#fff"/>
+  <text x="30" y="50" font-family="monospace" font-size="25" fill="#181818">DISPLAY SKINS</text>
+  <text x="30" y="78" font-family="monospace" font-size="13" fill="#555">SAME CONTROL LAYOUT · APPEARANCE ONLY · NO MIDI IS SENT</text>
+
+  <g transform="translate(30 104)">
+    <rect width="390" height="592" rx="3" fill="#0a0b0d" stroke="#53575d" stroke-width="2"/>
+    <rect x="1" y="1" width="388" height="58" fill="#121417"/>
+    <text x="20" y="36" font-family="monospace" font-size="20" fill="#c8c8c8">BLUE</text>
+    <rect x="238" y="11" width="132" height="36" fill="#3d4b52" stroke="#8bb0be" stroke-width="2"/>
+    <text x="304" y="34" text-anchor="middle" font-family="monospace" font-size="12" fill="#c8c8c8">MIX</text>
+    <g transform="translate(18 82)">
+      <rect width="106" height="360" fill="#191b1e" stroke="#53575d"/>
+      <rect width="106" height="34" fill="#121417"/><rect width="106" height="3" fill="#8bb0be"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#a8a8a8">CH 1</text>
+      <rect x="28" y="60" width="50" height="190" fill="#141619" stroke="#53575d"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#2d3035" stroke-width="4"/>
+      <line x1="35" y1="169" x2="71" y2="169" stroke="#8bb0be" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#692a28" stroke="#cf5c53" stroke-width="2"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">MUTE</text>
+      <rect x="10" y="318" width="86" height="30" fill="#121417" stroke="#53575d"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#a8a8a8">PAN</text>
+    </g>
+    <g transform="translate(142 82)">
+      <rect width="106" height="360" fill="#191b1e" stroke="#53575d"/>
+      <rect width="106" height="34" fill="#121417"/><rect width="106" height="3" fill="#8bb0be"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#a8a8a8">CH 2</text>
+      <rect x="28" y="60" width="50" height="190" fill="#141619" stroke="#53575d"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#2d3035" stroke-width="4"/>
+      <line x1="35" y1="115" x2="71" y2="115" stroke="#8bb0be" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#634f27" stroke="#d6a65c" stroke-width="2"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">SOLO</text>
+      <rect x="10" y="318" width="86" height="30" fill="#121417" stroke="#53575d"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#a8a8a8">AUX</text>
+    </g>
+    <g transform="translate(266 82)">
+      <rect width="106" height="360" fill="#191b1e" stroke="#53575d"/>
+      <rect width="106" height="34" fill="#121417"/><rect width="106" height="3" fill="#8bb0be"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#a8a8a8">CH 3</text>
+      <rect x="28" y="60" width="50" height="190" fill="#141619" stroke="#53575d"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#2d3035" stroke-width="4"/>
+      <line x1="35" y1="203" x2="71" y2="203" stroke="#8bb0be" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#121417" stroke="#53575d"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#a8a8a8">ARM</text>
+      <rect x="10" y="318" width="86" height="30" fill="#121417" stroke="#53575d"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#a8a8a8">EQ</text>
+    </g>
+    <text x="20" y="475" font-family="monospace" font-size="11" fill="#66cd9b">CONNECTED</text>
+    <text x="20" y="510" font-family="monospace" font-size="11" fill="#cf5c53">MUTE / RECORD</text>
+    <text x="20" y="540" font-family="monospace" font-size="11" fill="#d6a65c">SOLO / WARNING</text>
+    <text x="20" y="570" font-family="monospace" font-size="11" fill="#8bb0be">ACTIVE CONTROL</text>
+  </g>
+
+  <g transform="translate(445 104)">
+    <rect width="390" height="592" rx="3" fill="#dadbd8" stroke="#646563" stroke-width="2"/>
+    <rect x="1" y="1" width="388" height="58" fill="#e8e8e4"/>
+    <text x="20" y="36" font-family="monospace" font-size="20" fill="#1c1c1b">LIGHT GRAY</text>
+    <rect x="238" y="11" width="132" height="36" fill="#c4c5c1" stroke="#696a68" stroke-width="2"/>
+    <text x="304" y="34" text-anchor="middle" font-family="monospace" font-size="12" fill="#1c1c1b">MIX</text>
+    <g transform="translate(18 82)">
+      <rect width="106" height="360" fill="#f7f7f3" stroke="#646563"/>
+      <rect width="106" height="34" fill="#e8e8e4"/><rect width="106" height="3" fill="#696a68"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#41413f">CH 1</text>
+      <rect x="28" y="60" width="50" height="190" fill="#fcfcf9" stroke="#646563"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#c3c4c0" stroke-width="4"/>
+      <line x1="35" y1="169" x2="71" y2="169" stroke="#696a68" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#efc3c0" stroke="#be322d" stroke-width="2"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#1c1c1b">MUTE</text>
+      <rect x="10" y="318" width="86" height="30" fill="#e8e8e4" stroke="#646563"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#41413f">PAN</text>
+    </g>
+    <g transform="translate(142 82)">
+      <rect width="106" height="360" fill="#f7f7f3" stroke="#646563"/>
+      <rect width="106" height="34" fill="#e8e8e4"/><rect width="106" height="3" fill="#696a68"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#41413f">CH 2</text>
+      <rect x="28" y="60" width="50" height="190" fill="#fcfcf9" stroke="#646563"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#c3c4c0" stroke-width="4"/>
+      <line x1="35" y1="115" x2="71" y2="115" stroke="#696a68" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#eed7a9" stroke="#b2731e" stroke-width="2"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#1c1c1b">SOLO</text>
+      <rect x="10" y="318" width="86" height="30" fill="#e8e8e4" stroke="#646563"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#41413f">AUX</text>
+    </g>
+    <g transform="translate(266 82)">
+      <rect width="106" height="360" fill="#f7f7f3" stroke="#646563"/>
+      <rect width="106" height="34" fill="#e8e8e4"/><rect width="106" height="3" fill="#696a68"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#41413f">CH 3</text>
+      <rect x="28" y="60" width="50" height="190" fill="#fcfcf9" stroke="#646563"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#c3c4c0" stroke-width="4"/>
+      <line x1="35" y1="203" x2="71" y2="203" stroke="#696a68" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#e8e8e4" stroke="#646563"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#41413f">ARM</text>
+      <rect x="10" y="318" width="86" height="30" fill="#e8e8e4" stroke="#646563"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#41413f">EQ</text>
+    </g>
+    <text x="20" y="475" font-family="monospace" font-size="11" fill="#268758">CONNECTED</text>
+    <text x="20" y="510" font-family="monospace" font-size="11" fill="#be322d">MUTE / RECORD</text>
+    <text x="20" y="540" font-family="monospace" font-size="11" fill="#b2731e">SOLO / WARNING</text>
+    <text x="20" y="570" font-family="monospace" font-size="11" fill="#555">GRAYSCALE CONTROL</text>
+  </g>
+
+  <g transform="translate(860 104)">
+    <rect width="390" height="592" rx="3" fill="#000" stroke="#d6e0e8" stroke-width="2"/>
+    <rect x="1" y="1" width="388" height="58" fill="#0f1217"/>
+    <text x="20" y="36" font-family="monospace" font-size="20" fill="#fff">HIGH CONTRAST</text>
+    <rect x="238" y="11" width="132" height="36" fill="#004854" stroke="#00e5ff" stroke-width="3"/>
+    <text x="304" y="34" text-anchor="middle" font-family="monospace" font-size="12" fill="#fff">MIX</text>
+    <g transform="translate(18 82)">
+      <rect width="106" height="360" fill="#07090c" stroke="#d6e0e8" stroke-width="2"/>
+      <rect width="106" height="34" fill="#0f1217"/><rect width="106" height="4" fill="#00e5ff"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#fff">CH 1</text>
+      <rect x="28" y="60" width="50" height="190" fill="#000" stroke="#d6e0e8"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#4c545e" stroke-width="4"/>
+      <line x1="35" y1="169" x2="71" y2="169" stroke="#00e5ff" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#740d14" stroke="#ff3b30" stroke-width="3"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">MUTE</text>
+      <rect x="10" y="318" width="86" height="30" fill="#0f1217" stroke="#d6e0e8"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#fff">PAN</text>
+    </g>
+    <g transform="translate(142 82)">
+      <rect width="106" height="360" fill="#07090c" stroke="#d6e0e8" stroke-width="2"/>
+      <rect width="106" height="34" fill="#0f1217"/><rect width="106" height="4" fill="#00e5ff"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#fff">CH 2</text>
+      <rect x="28" y="60" width="50" height="190" fill="#000" stroke="#d6e0e8"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#4c545e" stroke-width="4"/>
+      <line x1="35" y1="115" x2="71" y2="115" stroke="#00e5ff" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#705600" stroke="#ffcc00" stroke-width="3"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">SOLO</text>
+      <rect x="10" y="318" width="86" height="30" fill="#0f1217" stroke="#d6e0e8"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#fff">AUX</text>
+    </g>
+    <g transform="translate(266 82)">
+      <rect width="106" height="360" fill="#07090c" stroke="#d6e0e8" stroke-width="2"/>
+      <rect width="106" height="34" fill="#0f1217"/><rect width="106" height="4" fill="#00e5ff"/>
+      <text x="9" y="23" font-family="monospace" font-size="11" fill="#fff">CH 3</text>
+      <rect x="28" y="60" width="50" height="190" fill="#000" stroke="#d6e0e8"/>
+      <line x1="53" y1="77" x2="53" y2="230" stroke="#4c545e" stroke-width="4"/>
+      <line x1="35" y1="203" x2="71" y2="203" stroke="#00e5ff" stroke-width="8"/>
+      <rect x="10" y="276" width="86" height="34" fill="#004854" stroke="#00e5ff" stroke-width="2"/>
+      <text x="53" y="298" text-anchor="middle" font-family="monospace" font-size="11" fill="#fff">ARM</text>
+      <rect x="10" y="318" width="86" height="30" fill="#0f1217" stroke="#d6e0e8"/>
+      <text x="53" y="338" text-anchor="middle" font-family="monospace" font-size="10" fill="#fff">EQ</text>
+    </g>
+    <text x="20" y="475" font-family="monospace" font-size="11" fill="#37ff7f">CONNECTED</text>
+    <text x="20" y="510" font-family="monospace" font-size="11" fill="#ff3b30">MUTE / RECORD</text>
+    <text x="20" y="540" font-family="monospace" font-size="11" fill="#ffcc00">SOLO / WARNING</text>
+    <text x="20" y="570" font-family="monospace" font-size="11" fill="#00e5ff">ACTIVE CONTROL</text>
+  </g>
+
+  <text x="640" y="755" text-anchor="middle" font-family="monospace" font-size="14" fill="#333">SETUP → DISPLAY SKIN</text>
+</svg>
